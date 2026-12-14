@@ -154,6 +154,27 @@ def test_buffer_overflow(dtype):
 
   x[1:] = np.diff(x)  # transform to array of deltas based off first item (I think, I'm crap with numpy)
   y = fpzip.compress(x)
-  print(len(y))
-  print(x.nbytes)
+  assert np.array_equal(fpzip.decompress(y).flatten(), x)
+
+@pytest.mark.parametrize("dtype,inttype", [(np.float32, np.int32), (np.float64, np.int64)])
+@pytest.mark.parametrize("size", [1, 2, 3, 10, 99, 1000])
+def test_incompressible_data_round_trips(dtype, inttype, size):
+  # Random bit patterns don't compress, and short arrays of them come out larger
+  # than the input plus its header, which takes the retry with a larger buffer
+  rng = np.random.default_rng(size)
+  bits = rng.integers(0, np.iinfo(inttype).max, size=size, dtype=inttype)
+  x = bits.view(dtype)
+  x = x[np.isfinite(x)]
+  y = fpzip.compress(x)
+  z = fpzip.decompress(y).flatten()
+  assert np.array_equal(z.view(inttype), x.view(inttype))
+
+def test_compressed_size_larger_than_input():
+  # Ten random float32 values compress to more than their 40 bytes plus the
+  # 24-byte header, so the first attempt overflows and the retry must succeed
+  x = np.random.default_rng(10).integers(0, 2**31, size=10, dtype=np.int32).view(np.float32)
+  x = x[np.isfinite(x)]
+  y = fpzip.compress(x)
+  assert len(y) > x.nbytes + 24
+  assert np.array_equal(fpzip.decompress(y).flatten().view(np.int32), x.view(np.int32))
 

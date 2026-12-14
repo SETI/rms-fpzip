@@ -98,7 +98,7 @@ def compress(data, precision=0, order='C'):
   for i in range(MAX_ATTEMPTS):
     try:
       return _try_compress(data, buffer_size, precision=precision, order=order)
-    except:
+    except FpzipWriteError:
       # Only increase the buffer size if the exception was caused by buffer
       # overflow and we aren't on our final iteration.
       if fpzip_errno == fpzipErrorBufferOverflow and i < (MAX_ATTEMPTS - 1):
@@ -126,8 +126,15 @@ def _try_compress(data, buffer_size, precision, order):
 
   cdef char fptype = b'f' if data.dtype == np.float32 else b'd'
 
-  # some compressed data can be bigger than the original data
-  cdef array.array compression_buf = allocate(fptype, data.size + header_bytes)
+  # Some compressed data can be bigger than the original data, so the buffer is
+  # sized from buffer_size, which grows on each retry, rather than from the data.
+  # fpzip is told the buffer holds buffer_size + header_bytes bytes, so it must
+  # really be at least that big: the buffer is an array of floats or doubles, so
+  # round the byte count up to whole elements.
+  cdef size_t itemsize = 4 if fptype == b'f' else 8
+  cdef array.array compression_buf = allocate(
+    fptype, (buffer_size + header_bytes + itemsize - 1) // itemsize
+  )
 
   cdef FPZ* fpz_ptr
   if fptype == b'f':

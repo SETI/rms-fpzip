@@ -22929,7 +22929,8 @@ static PyObject *__pyx_pf_5fpzip_4compress(CYTHON_UNUSED PyObject *__pyx_self, P
   PyObject *__pyx_t_10 = NULL;
   int __pyx_t_11;
   int __pyx_t_12;
-  PyObject *__pyx_t_13 = NULL;
+  int __pyx_t_13;
+  PyObject *__pyx_t_14 = NULL;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
@@ -23008,7 +23009,7 @@ static PyObject *__pyx_pf_5fpzip_4compress(CYTHON_UNUSED PyObject *__pyx_self, P
  *   for i in range(MAX_ATTEMPTS):
  *     try:             # <<<<<<<<<<<<<<
  *       return _try_compress(data, buffer_size, precision=precision, order=order)
- *     except:
+ *     except FpzipWriteError:
 */
     {
       __Pyx_PyThreadState_declare
@@ -23023,7 +23024,7 @@ static PyObject *__pyx_pf_5fpzip_4compress(CYTHON_UNUSED PyObject *__pyx_self, P
  *   for i in range(MAX_ATTEMPTS):
  *     try:
  *       return _try_compress(data, buffer_size, precision=precision, order=order)             # <<<<<<<<<<<<<<
- *     except:
+ *     except FpzipWriteError:
  *       # Only increase the buffer size if the exception was caused by buffer
 */
         __pyx_t_8 = NULL;
@@ -23083,7 +23084,7 @@ static PyObject *__pyx_pf_5fpzip_4compress(CYTHON_UNUSED PyObject *__pyx_self, P
  *   for i in range(MAX_ATTEMPTS):
  *     try:             # <<<<<<<<<<<<<<
  *       return _try_compress(data, buffer_size, precision=precision, order=order)
- *     except:
+ *     except FpzipWriteError:
 */
       }
       __pyx_L5_error:;
@@ -23095,16 +23096,23 @@ static PyObject *__pyx_pf_5fpzip_4compress(CYTHON_UNUSED PyObject *__pyx_self, P
       /* "fpzip.pyx":101
  *     try:
  *       return _try_compress(data, buffer_size, precision=precision, order=order)
- *     except:             # <<<<<<<<<<<<<<
+ *     except FpzipWriteError:             # <<<<<<<<<<<<<<
  *       # Only increase the buffer size if the exception was caused by buffer
  *       # overflow and we aren't on our final iteration.
 */
-      /*except:*/ {
+      __Pyx_ErrFetch(&__pyx_t_1, &__pyx_t_9, &__pyx_t_10);
+      __Pyx_GetModuleGlobalName(__pyx_t_8, __pyx_mstate_global->__pyx_n_u_FpzipWriteError); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 101, __pyx_L7_except_error)
+      __Pyx_GOTREF(__pyx_t_8);
+      __pyx_t_11 = __Pyx_PyErr_GivenExceptionMatches(__pyx_t_1, __pyx_t_8);
+      __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
+      __Pyx_ErrRestore(__pyx_t_1, __pyx_t_9, __pyx_t_10);
+      __pyx_t_1 = 0; __pyx_t_9 = 0; __pyx_t_10 = 0;
+      if (__pyx_t_11) {
         __Pyx_AddTraceback("fpzip.compress", __pyx_clineno, __pyx_lineno, __pyx_filename);
-        if (__Pyx_GetException(&__pyx_t_1, &__pyx_t_9, &__pyx_t_10) < 0) __PYX_ERR(0, 101, __pyx_L7_except_error)
-        __Pyx_XGOTREF(__pyx_t_1);
-        __Pyx_XGOTREF(__pyx_t_9);
+        if (__Pyx_GetException(&__pyx_t_10, &__pyx_t_9, &__pyx_t_1) < 0) __PYX_ERR(0, 101, __pyx_L7_except_error)
         __Pyx_XGOTREF(__pyx_t_10);
+        __Pyx_XGOTREF(__pyx_t_9);
+        __Pyx_XGOTREF(__pyx_t_1);
 
         /* "fpzip.pyx":104
  *       # Only increase the buffer size if the exception was caused by buffer
@@ -23113,25 +23121,25 @@ static PyObject *__pyx_pf_5fpzip_4compress(CYTHON_UNUSED PyObject *__pyx_self, P
  *         buffer_size = int(BUFFER_GROWTH_FACTOR * buffer_size)
  *         continue
 */
-        __pyx_t_12 = (fpzip_errno == fpzipErrorBufferOverflow);
+        __pyx_t_13 = (fpzip_errno == fpzipErrorBufferOverflow);
 
-        if (__pyx_t_12) {
+        if (__pyx_t_13) {
 
         } else {
 
-          __pyx_t_11 = __pyx_t_12;
+          __pyx_t_12 = __pyx_t_13;
 
           goto __pyx_L16_bool_binop_done;
         }
         __pyx_t_8 = __Pyx_PyLong_SubtractObjC(__pyx_v_MAX_ATTEMPTS, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 104, __pyx_L7_except_error)
         __Pyx_GOTREF(__pyx_t_8);
-        __pyx_t_12 = __Pyx_PyObject_CompareBoolLt_int_int(__pyx_v_i, __pyx_t_8, Py_LT); if (unlikely((__pyx_t_12 < 0))) __PYX_ERR(0, 104, __pyx_L7_except_error)
+        __pyx_t_13 = __Pyx_PyObject_CompareBoolLt_int_int(__pyx_v_i, __pyx_t_8, Py_LT); if (unlikely((__pyx_t_13 < 0))) __PYX_ERR(0, 104, __pyx_L7_except_error)
         __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
 
-        __pyx_t_11 = __pyx_t_12;
+        __pyx_t_12 = __pyx_t_13;
 
         __pyx_L16_bool_binop_done:;
-        if (likely(__pyx_t_11)) {
+        if (likely(__pyx_t_12)) {
 
 
           /* "fpzip.pyx":105
@@ -23143,12 +23151,12 @@ static PyObject *__pyx_pf_5fpzip_4compress(CYTHON_UNUSED PyObject *__pyx_self, P
 */
           __pyx_t_8 = PyFloat_FromDouble(__pyx_v_BUFFER_GROWTH_FACTOR); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 105, __pyx_L7_except_error)
           __Pyx_GOTREF(__pyx_t_8);
-          __pyx_t_13 = __Pyx_PyNumber_Multiply_float_object(__pyx_t_8, __pyx_v_buffer_size); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 105, __pyx_L7_except_error)
-          __Pyx_GOTREF(__pyx_t_13);
+          __pyx_t_14 = __Pyx_PyNumber_Multiply_float_object(__pyx_t_8, __pyx_v_buffer_size); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 105, __pyx_L7_except_error)
+          __Pyx_GOTREF(__pyx_t_14);
           __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-          __pyx_t_8 = __Pyx_PyNumber_Int(__pyx_t_13); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 105, __pyx_L7_except_error)
+          __pyx_t_8 = __Pyx_PyNumber_Int(__pyx_t_14); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 105, __pyx_L7_except_error)
           __Pyx_GOTREF(__pyx_t_8);
-          __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+          __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
           __Pyx_DECREF_SET(__pyx_v_buffer_size, __pyx_t_8);
           __pyx_t_8 = 0;
 
@@ -23178,26 +23186,27 @@ static PyObject *__pyx_pf_5fpzip_4compress(CYTHON_UNUSED PyObject *__pyx_self, P
  * def _try_compress(data, buffer_size, precision, order):
 */
         /*else*/ {
-          __Pyx_GIVEREF(__pyx_t_1);
+          __Pyx_GIVEREF(__pyx_t_10);
           __Pyx_GIVEREF(__pyx_t_9);
-          __Pyx_XGIVEREF(__pyx_t_10);
-          __Pyx_ErrRestoreWithState(__pyx_t_1, __pyx_t_9, __pyx_t_10);
-          __pyx_t_1 = 0;  __pyx_t_9 = 0;  __pyx_t_10 = 0; 
+          __Pyx_XGIVEREF(__pyx_t_1);
+          __Pyx_ErrRestoreWithState(__pyx_t_10, __pyx_t_9, __pyx_t_1);
+          __pyx_t_10 = 0;  __pyx_t_9 = 0;  __pyx_t_1 = 0; 
           __PYX_ERR(0, 108, __pyx_L7_except_error)
         }
         __pyx_L13_except_continue:;
-        __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+        __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
         __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-        __Pyx_XDECREF(__pyx_t_10); __pyx_t_10 = 0;
+        __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
         goto __pyx_L11_try_continue;
       }
+      goto __pyx_L7_except_error;
 
       /* "fpzip.pyx":99
  *   buffer_size = data.nbytes
  *   for i in range(MAX_ATTEMPTS):
  *     try:             # <<<<<<<<<<<<<<
  *       return _try_compress(data, buffer_size, precision=precision, order=order)
- *     except:
+ *     except FpzipWriteError:
 */
       __pyx_L7_except_error:;
       __Pyx_XGIVEREF(__pyx_t_5);
@@ -23247,7 +23256,7 @@ static PyObject *__pyx_pf_5fpzip_4compress(CYTHON_UNUSED PyObject *__pyx_self, P
   __Pyx_XDECREF(__pyx_t_8);
   __Pyx_XDECREF(__pyx_t_9);
   __Pyx_XDECREF(__pyx_t_10);
-  __Pyx_XDECREF(__pyx_t_13);
+  __Pyx_XDECREF(__pyx_t_14);
   __Pyx_AddTraceback("fpzip.compress", __pyx_clineno, __pyx_lineno, __pyx_filename);
   __pyx_r = NULL;
   __pyx_L0:;
@@ -23380,6 +23389,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v_data, PyObject *__pyx_v_buffer_size, PyObject *__pyx_v_precision, PyObject *__pyx_v_order) {
   PyObject *__pyx_v_header_bytes = NULL;
   char __pyx_v_fptype;
+  size_t __pyx_v_itemsize;
   arrayobject *__pyx_v_compression_buf = 0;
   FPZ *__pyx_v_fpz_ptr;
   PyObject *__pyx_v_shape = NULL;
@@ -23755,7 +23765,7 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
  * 
  *   cdef char fptype = b'f' if data.dtype == np.float32 else b'd'             # <<<<<<<<<<<<<<
  * 
- *   # some compressed data can be bigger than the original data
+ *   # Some compressed data can be bigger than the original data, so the buffer is
 */
   __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_dtype); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 127, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
@@ -23777,29 +23787,68 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
 
   __pyx_v_fptype = __pyx_t_11;
 
-  /* "fpzip.pyx":130
- * 
- *   # some compressed data can be bigger than the original data
- *   cdef array.array compression_buf = allocate(fptype, data.size + header_bytes)             # <<<<<<<<<<<<<<
- * 
- *   cdef FPZ* fpz_ptr
+  /* "fpzip.pyx":134
+ *   # really be at least that big: the buffer is an array of floats or doubles, so
+ *   # round the byte count up to whole elements.
+ *   cdef size_t itemsize = 4 if fptype == b'f' else 8             # <<<<<<<<<<<<<<
+ *   cdef array.array compression_buf = allocate(
+ *     fptype, (buffer_size + header_bytes + itemsize - 1) // itemsize
 */
-  __pyx_t_4 = __Pyx_PyLong_From_char(__pyx_v_fptype); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 130, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_4);
-  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_size); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 130, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_7 = __Pyx_PyNumber_Add_object_int(__pyx_t_1, __pyx_v_header_bytes); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 130, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_7);
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_1 = __pyx_f_5fpzip_allocate(__pyx_t_4, __pyx_t_7, 0); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 130, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-  __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  if (!(likely(((__pyx_t_1) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_1, __pyx_mstate_global->__pyx_ptype_7cpython_5array_array))))) __PYX_ERR(0, 130, __pyx_L1_error)
-  __pyx_v_compression_buf = ((arrayobject *)__pyx_t_1);
-  __pyx_t_1 = 0;
+  __pyx_t_5 = (__pyx_v_fptype == 'f');
 
-  /* "fpzip.pyx":133
+  if (__pyx_t_5) {
+
+    __pyx_t_8 = 4;
+  } else {
+
+    __pyx_t_8 = 8;
+  }
+
+  __pyx_v_itemsize = __pyx_t_8;
+
+  /* "fpzip.pyx":136
+ *   cdef size_t itemsize = 4 if fptype == b'f' else 8
+ *   cdef array.array compression_buf = allocate(
+ *     fptype, (buffer_size + header_bytes + itemsize - 1) // itemsize             # <<<<<<<<<<<<<<
+ *   )
+ * 
+*/
+  __pyx_t_4 = __Pyx_PyLong_From_char(__pyx_v_fptype); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 136, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_4);
+  __pyx_t_1 = __Pyx_PyNumber_Add_object_int(__pyx_v_buffer_size, __pyx_v_header_bytes); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 136, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_1);
+  __pyx_t_7 = __Pyx_PyLong_FromSize_t(__pyx_v_itemsize); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 136, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_7);
+  __pyx_t_3 = __Pyx_PyNumber_Add_object_int(__pyx_t_1, __pyx_t_7); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 136, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+  __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+  __pyx_t_7 = __Pyx_PyLong_SubtractObjC(__pyx_t_3, __pyx_mstate_global->__pyx_int_1, 1, 0, 0); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 136, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_7);
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  __pyx_t_3 = __Pyx_PyLong_FromSize_t(__pyx_v_itemsize); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 136, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __pyx_t_1 = PyNumber_FloorDivide(__pyx_t_7, __pyx_t_3); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 136, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_1);
+  __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+
+  /* "fpzip.pyx":135
+ *   # round the byte count up to whole elements.
+ *   cdef size_t itemsize = 4 if fptype == b'f' else 8
+ *   cdef array.array compression_buf = allocate(             # <<<<<<<<<<<<<<
+ *     fptype, (buffer_size + header_bytes + itemsize - 1) // itemsize
+ *   )
+*/
+  __pyx_t_3 = __pyx_f_5fpzip_allocate(__pyx_t_4, __pyx_t_1, 0); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 135, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
+  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+  if (!(likely(((__pyx_t_3) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_3, __pyx_mstate_global->__pyx_ptype_7cpython_5array_array))))) __PYX_ERR(0, 135, __pyx_L1_error)
+  __pyx_v_compression_buf = ((arrayobject *)__pyx_t_3);
+  __pyx_t_3 = 0;
+
+  /* "fpzip.pyx":140
  * 
  *   cdef FPZ* fpz_ptr
  *   if fptype == b'f':             # <<<<<<<<<<<<<<
@@ -23811,21 +23860,21 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
   if (__pyx_t_5) {
 
 
-    /* "fpzip.pyx":134
+    /* "fpzip.pyx":141
  *   cdef FPZ* fpz_ptr
  *   if fptype == b'f':
  *     fpz_ptr = fpzip_write_to_buffer(compression_buf.data.as_floats, buffer_size + header_bytes)             # <<<<<<<<<<<<<<
  *   else:
  *     fpz_ptr = fpzip_write_to_buffer(compression_buf.data.as_doubles, buffer_size + header_bytes)
 */
-    __pyx_t_1 = __Pyx_PyNumber_Add_object_int(__pyx_v_buffer_size, __pyx_v_header_bytes); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 134, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_8 = __Pyx_PyLong_As_size_t(__pyx_t_1); if (unlikely((__pyx_t_8 == (size_t)-1) && PyErr_Occurred())) __PYX_ERR(0, 134, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+    __pyx_t_3 = __Pyx_PyNumber_Add_object_int(__pyx_v_buffer_size, __pyx_v_header_bytes); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 141, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_3);
+    __pyx_t_8 = __Pyx_PyLong_As_size_t(__pyx_t_3); if (unlikely((__pyx_t_8 == (size_t)-1) && PyErr_Occurred())) __PYX_ERR(0, 141, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __pyx_v_fpz_ptr = fpzip_write_to_buffer(__pyx_f_7cpython_5array_5array_4data___get__(__pyx_v_compression_buf).as_floats, __pyx_t_8);
 
 
-    /* "fpzip.pyx":133
+    /* "fpzip.pyx":140
  * 
  *   cdef FPZ* fpz_ptr
  *   if fptype == b'f':             # <<<<<<<<<<<<<<
@@ -23835,7 +23884,7 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
     goto __pyx_L12;
   }
 
-  /* "fpzip.pyx":136
+  /* "fpzip.pyx":143
  *     fpz_ptr = fpzip_write_to_buffer(compression_buf.data.as_floats, buffer_size + header_bytes)
  *   else:
  *     fpz_ptr = fpzip_write_to_buffer(compression_buf.data.as_doubles, buffer_size + header_bytes)             # <<<<<<<<<<<<<<
@@ -23843,36 +23892,36 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
  *   if data.dtype == np.float32:
 */
   /*else*/ {
-    __pyx_t_1 = __Pyx_PyNumber_Add_object_int(__pyx_v_buffer_size, __pyx_v_header_bytes); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 136, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_8 = __Pyx_PyLong_As_size_t(__pyx_t_1); if (unlikely((__pyx_t_8 == (size_t)-1) && PyErr_Occurred())) __PYX_ERR(0, 136, __pyx_L1_error)
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+    __pyx_t_3 = __Pyx_PyNumber_Add_object_int(__pyx_v_buffer_size, __pyx_v_header_bytes); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 143, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_3);
+    __pyx_t_8 = __Pyx_PyLong_As_size_t(__pyx_t_3); if (unlikely((__pyx_t_8 == (size_t)-1) && PyErr_Occurred())) __PYX_ERR(0, 143, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __pyx_v_fpz_ptr = fpzip_write_to_buffer(__pyx_f_7cpython_5array_5array_4data___get__(__pyx_v_compression_buf).as_doubles, __pyx_t_8);
 
   }
   __pyx_L12:;
 
-  /* "fpzip.pyx":138
+  /* "fpzip.pyx":145
  *     fpz_ptr = fpzip_write_to_buffer(compression_buf.data.as_doubles, buffer_size + header_bytes)
  * 
  *   if data.dtype == np.float32:             # <<<<<<<<<<<<<<
  *     fpz_ptr[0].type = 0 # float
  *   else:
 */
-  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_dtype); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 138, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_dtype); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 145, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 138, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_7);
-  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_float32); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 138, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_float32); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 145, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
-  __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-  __pyx_t_5 = __Pyx_PyObject_CompareBoolEq_object_object(__pyx_t_1, __pyx_t_4, Py_EQ); if (unlikely((__pyx_t_5 < 0))) __PYX_ERR(0, 138, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+  __pyx_t_5 = __Pyx_PyObject_CompareBoolEq_object_object(__pyx_t_3, __pyx_t_4, Py_EQ); if (unlikely((__pyx_t_5 < 0))) __PYX_ERR(0, 145, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
   if (__pyx_t_5) {
 
 
-    /* "fpzip.pyx":139
+    /* "fpzip.pyx":146
  * 
  *   if data.dtype == np.float32:
  *     fpz_ptr[0].type = 0 # float             # <<<<<<<<<<<<<<
@@ -23881,7 +23930,7 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
 */
     (__pyx_v_fpz_ptr[0]).type = 0;
 
-    /* "fpzip.pyx":138
+    /* "fpzip.pyx":145
  *     fpz_ptr = fpzip_write_to_buffer(compression_buf.data.as_doubles, buffer_size + header_bytes)
  * 
  *   if data.dtype == np.float32:             # <<<<<<<<<<<<<<
@@ -23891,7 +23940,7 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
     goto __pyx_L13;
   }
 
-  /* "fpzip.pyx":141
+  /* "fpzip.pyx":148
  *     fpz_ptr[0].type = 0 # float
  *   else:
  *     fpz_ptr[0].type = 1 # double             # <<<<<<<<<<<<<<
@@ -23903,53 +23952,53 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
   }
   __pyx_L13:;
 
-  /* "fpzip.pyx":143
+  /* "fpzip.pyx":150
  *     fpz_ptr[0].type = 1 # double
  * 
  *   fpz_ptr[0].prec = precision             # <<<<<<<<<<<<<<
  * 
  *   shape = list(data.shape)
 */
-  __pyx_t_12 = __Pyx_PyLong_As_int(__pyx_v_precision); if (unlikely((__pyx_t_12 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 143, __pyx_L1_error)
+  __pyx_t_12 = __Pyx_PyLong_As_int(__pyx_v_precision); if (unlikely((__pyx_t_12 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 150, __pyx_L1_error)
   (__pyx_v_fpz_ptr[0]).prec = __pyx_t_12;
 
-  /* "fpzip.pyx":145
+  /* "fpzip.pyx":152
  *   fpz_ptr[0].prec = precision
  * 
  *   shape = list(data.shape)             # <<<<<<<<<<<<<<
  * 
  *   if order == 'C':
 */
-  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_shape); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 145, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_shape); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 152, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
-  __pyx_t_1 = __Pyx_PySequence_ListKeepNew(__pyx_t_4); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 145, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
+  __pyx_t_3 = __Pyx_PySequence_ListKeepNew(__pyx_t_4); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 152, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-  __pyx_v_shape = ((PyObject*)__pyx_t_1);
-  __pyx_t_1 = 0;
+  __pyx_v_shape = ((PyObject*)__pyx_t_3);
+  __pyx_t_3 = 0;
 
-  /* "fpzip.pyx":147
+  /* "fpzip.pyx":154
  *   shape = list(data.shape)
  * 
  *   if order == 'C':             # <<<<<<<<<<<<<<
  *     shape.reverse()
  * 
 */
-  __pyx_t_5 = (__Pyx_PyObject_Equals_obj_ch67(__pyx_v_order, __pyx_mstate_global->__pyx_n_u_C, Py_EQ)); if (unlikely((__pyx_t_5 < 0))) __PYX_ERR(0, 147, __pyx_L1_error)
+  __pyx_t_5 = (__Pyx_PyObject_Equals_obj_ch67(__pyx_v_order, __pyx_mstate_global->__pyx_n_u_C, Py_EQ)); if (unlikely((__pyx_t_5 < 0))) __PYX_ERR(0, 154, __pyx_L1_error)
   if (__pyx_t_5) {
 
 
-    /* "fpzip.pyx":148
+    /* "fpzip.pyx":155
  * 
  *   if order == 'C':
  *     shape.reverse()             # <<<<<<<<<<<<<<
  * 
  *   # Dr. Lindstrom noted that fpzip expects czyx order with
 */
-    __pyx_t_13 = PyList_Reverse(__pyx_v_shape); if (unlikely(__pyx_t_13 == ((int)-1))) __PYX_ERR(0, 148, __pyx_L1_error)
+    __pyx_t_13 = PyList_Reverse(__pyx_v_shape); if (unlikely(__pyx_t_13 == ((int)-1))) __PYX_ERR(0, 155, __pyx_L1_error)
 
 
-    /* "fpzip.pyx":147
+    /* "fpzip.pyx":154
  *   shape = list(data.shape)
  * 
  *   if order == 'C':             # <<<<<<<<<<<<<<
@@ -23958,59 +24007,59 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
 */
   }
 
-  /* "fpzip.pyx":154
+  /* "fpzip.pyx":161
  *   # this up in v2 and write in the documentation what should
  *   # go where.
  *   fpz_ptr[0].nx = shape[0]             # <<<<<<<<<<<<<<
  *   fpz_ptr[0].ny = shape[1]
  *   fpz_ptr[0].nz = shape[2]
 */
-  __pyx_t_1 = __Pyx_GetItemInt_List(__pyx_v_shape, 0, long, 1, __Pyx_PyLong_From_long, 0, 1, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 154, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_12 = __Pyx_PyLong_As_int(__pyx_t_1); if (unlikely((__pyx_t_12 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 154, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+  __pyx_t_3 = __Pyx_GetItemInt_List(__pyx_v_shape, 0, long, 1, __Pyx_PyLong_From_long, 0, 1, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 161, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __pyx_t_12 = __Pyx_PyLong_As_int(__pyx_t_3); if (unlikely((__pyx_t_12 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 161, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   (__pyx_v_fpz_ptr[0]).nx = __pyx_t_12;
 
-  /* "fpzip.pyx":155
+  /* "fpzip.pyx":162
  *   # go where.
  *   fpz_ptr[0].nx = shape[0]
  *   fpz_ptr[0].ny = shape[1]             # <<<<<<<<<<<<<<
  *   fpz_ptr[0].nz = shape[2]
  *   fpz_ptr[0].nf = shape[3]
 */
-  __pyx_t_1 = __Pyx_GetItemInt_List(__pyx_v_shape, 1, long, 1, __Pyx_PyLong_From_long, 0, 1, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 155, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_12 = __Pyx_PyLong_As_int(__pyx_t_1); if (unlikely((__pyx_t_12 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 155, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+  __pyx_t_3 = __Pyx_GetItemInt_List(__pyx_v_shape, 1, long, 1, __Pyx_PyLong_From_long, 0, 1, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 162, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __pyx_t_12 = __Pyx_PyLong_As_int(__pyx_t_3); if (unlikely((__pyx_t_12 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 162, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   (__pyx_v_fpz_ptr[0]).ny = __pyx_t_12;
 
-  /* "fpzip.pyx":156
+  /* "fpzip.pyx":163
  *   fpz_ptr[0].nx = shape[0]
  *   fpz_ptr[0].ny = shape[1]
  *   fpz_ptr[0].nz = shape[2]             # <<<<<<<<<<<<<<
  *   fpz_ptr[0].nf = shape[3]
  * 
 */
-  __pyx_t_1 = __Pyx_GetItemInt_List(__pyx_v_shape, 2, long, 1, __Pyx_PyLong_From_long, 0, 1, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 156, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_12 = __Pyx_PyLong_As_int(__pyx_t_1); if (unlikely((__pyx_t_12 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 156, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+  __pyx_t_3 = __Pyx_GetItemInt_List(__pyx_v_shape, 2, long, 1, __Pyx_PyLong_From_long, 0, 1, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 163, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __pyx_t_12 = __Pyx_PyLong_As_int(__pyx_t_3); if (unlikely((__pyx_t_12 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 163, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   (__pyx_v_fpz_ptr[0]).nz = __pyx_t_12;
 
-  /* "fpzip.pyx":157
+  /* "fpzip.pyx":164
  *   fpz_ptr[0].ny = shape[1]
  *   fpz_ptr[0].nz = shape[2]
  *   fpz_ptr[0].nf = shape[3]             # <<<<<<<<<<<<<<
  * 
  *   if fpzip_write_header(fpz_ptr) == 0:
 */
-  __pyx_t_1 = __Pyx_GetItemInt_List(__pyx_v_shape, 3, long, 1, __Pyx_PyLong_From_long, 0, 1, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 157, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_12 = __Pyx_PyLong_As_int(__pyx_t_1); if (unlikely((__pyx_t_12 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 157, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+  __pyx_t_3 = __Pyx_GetItemInt_List(__pyx_v_shape, 3, long, 1, __Pyx_PyLong_From_long, 0, 1, 1, __Pyx_ReferenceSharing_OwnStrongReference); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 164, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __pyx_t_12 = __Pyx_PyLong_As_int(__pyx_t_3); if (unlikely((__pyx_t_12 == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 164, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   (__pyx_v_fpz_ptr[0]).nf = __pyx_t_12;
 
-  /* "fpzip.pyx":159
+  /* "fpzip.pyx":166
  *   fpz_ptr[0].nf = shape[3]
  * 
  *   if fpzip_write_header(fpz_ptr) == 0:             # <<<<<<<<<<<<<<
@@ -24022,7 +24071,7 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
   if (unlikely(__pyx_t_5)) {
 
 
-    /* "fpzip.pyx":160
+    /* "fpzip.pyx":167
  * 
  *   if fpzip_write_header(fpz_ptr) == 0:
  *     fpzip_write_close(fpz_ptr)             # <<<<<<<<<<<<<<
@@ -24031,7 +24080,7 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
 */
     fpzip_write_close(__pyx_v_fpz_ptr);
 
-    /* "fpzip.pyx":161
+    /* "fpzip.pyx":168
  *   if fpzip_write_header(fpz_ptr) == 0:
  *     fpzip_write_close(fpz_ptr)
  *     del compression_buf             # <<<<<<<<<<<<<<
@@ -24040,7 +24089,7 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
 */
     __Pyx_DECREF((PyObject *)__pyx_v_compression_buf); __pyx_v_compression_buf = 0;
 
-    /* "fpzip.pyx":162
+    /* "fpzip.pyx":169
  *     fpzip_write_close(fpz_ptr)
  *     del compression_buf
  *     raise FpzipWriteError("Cannot write header. %s" % FPZ_ERROR_STRINGS[fpzip_errno])             # <<<<<<<<<<<<<<
@@ -24048,45 +24097,45 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
  *   cdef float[:,:,:,:] arr_memviewf
 */
     __pyx_t_4 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_FpzipWriteError); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 162, __pyx_L1_error)
+    __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_FpzipWriteError); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 169, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_1);
+    __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_FPZ_ERROR_STRINGS); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 169, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_7);
-    __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_FPZ_ERROR_STRINGS); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 162, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
-    __pyx_t_6 = __Pyx_PyLong_From_fpzipError(fpzip_errno); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 162, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PyLong_From_fpzipError(fpzip_errno); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 169, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
-    __pyx_t_14 = __Pyx_PyObject_GetItem(__pyx_t_3, __pyx_t_6); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 162, __pyx_L1_error)
+    __pyx_t_14 = __Pyx_PyObject_GetItem(__pyx_t_7, __pyx_t_6); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 169, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_14);
-    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __pyx_t_6 = __Pyx_PyUnicode_FormatSafe(__pyx_mstate_global->__pyx_kp_u_Cannot_write_header_s, __pyx_t_14); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 162, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PyUnicode_FormatSafe(__pyx_mstate_global->__pyx_kp_u_Cannot_write_header_s, __pyx_t_14); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 169, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
     __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
     __pyx_t_8 = 1;
     #if CYTHON_UNPACK_METHODS
-    if (unlikely(PyMethod_Check(__pyx_t_7))) {
-      __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_7);
+    if (unlikely(PyMethod_Check(__pyx_t_1))) {
+      __pyx_t_4 = PyMethod_GET_SELF(__pyx_t_1);
       assert(__pyx_t_4);
-      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_7);
+      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_1);
       __Pyx_INCREF(__pyx_t_4);
       __Pyx_INCREF(__pyx__function);
-      __Pyx_DECREF_SET(__pyx_t_7, __pyx__function);
+      __Pyx_DECREF_SET(__pyx_t_1, __pyx__function);
       __pyx_t_8 = 0;
     }
     #endif
     {
       PyObject *__pyx_callargs[2] = {__pyx_t_4, __pyx_t_6};
-      __pyx_t_1 = __Pyx_PyObject_FastCall((PyObject*)__pyx_t_7, __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __pyx_t_3 = __Pyx_PyObject_FastCall((PyObject*)__pyx_t_1, __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_4); __pyx_t_4 = 0;
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 162, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_1);
+      __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 169, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_3);
     }
-    __Pyx_Raise(__pyx_t_1, 0, 0, 0);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __PYX_ERR(0, 162, __pyx_L1_error)
+    __Pyx_Raise(__pyx_t_3, 0, 0, 0);
+    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+    __PYX_ERR(0, 169, __pyx_L1_error)
 
-    /* "fpzip.pyx":159
+    /* "fpzip.pyx":166
  *   fpz_ptr[0].nf = shape[3]
  * 
  *   if fpzip_write_header(fpz_ptr) == 0:             # <<<<<<<<<<<<<<
@@ -24095,21 +24144,21 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
 */
   }
 
-  /* "fpzip.pyx":171
+  /* "fpzip.pyx":178
  *   cdef double[:] bufviewd
  * 
  *   if data.size == 0:             # <<<<<<<<<<<<<<
  *     fpzip_write_close(fpz_ptr)
  *     if data.dtype == np.float32:
 */
-  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_size); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 171, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_5 = (__Pyx_PyLong_BoolEqObjC(__pyx_t_1, __pyx_mstate_global->__pyx_int_0, 0, 0)); if (unlikely((__pyx_t_5 < 0))) __PYX_ERR(0, 171, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+  __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_size); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 178, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __pyx_t_5 = (__Pyx_PyLong_BoolEqObjC(__pyx_t_3, __pyx_mstate_global->__pyx_int_0, 0, 0)); if (unlikely((__pyx_t_5 < 0))) __PYX_ERR(0, 178, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   if (__pyx_t_5) {
 
 
-    /* "fpzip.pyx":172
+    /* "fpzip.pyx":179
  * 
  *   if data.size == 0:
  *     fpzip_write_close(fpz_ptr)             # <<<<<<<<<<<<<<
@@ -24118,47 +24167,47 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
 */
     fpzip_write_close(__pyx_v_fpz_ptr);
 
-    /* "fpzip.pyx":173
+    /* "fpzip.pyx":180
  *   if data.size == 0:
  *     fpzip_write_close(fpz_ptr)
  *     if data.dtype == np.float32:             # <<<<<<<<<<<<<<
  *       bufviewf = compression_buf
  *       bytes_out = bytearray(bufviewf[:header_bytes])
 */
-    __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_dtype); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 173, __pyx_L1_error)
+    __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_dtype); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 180, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_3);
+    __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 180, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
-    __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 173, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_7);
-    __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_float32); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 173, __pyx_L1_error)
+    __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_float32); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 180, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
-    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    __pyx_t_5 = __Pyx_PyObject_CompareBoolEq_object_object(__pyx_t_1, __pyx_t_6, Py_EQ); if (unlikely((__pyx_t_5 < 0))) __PYX_ERR(0, 173, __pyx_L1_error)
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+    __pyx_t_5 = __Pyx_PyObject_CompareBoolEq_object_object(__pyx_t_3, __pyx_t_6, Py_EQ); if (unlikely((__pyx_t_5 < 0))) __PYX_ERR(0, 180, __pyx_L1_error)
+    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     if (__pyx_t_5) {
 
 
-      /* "fpzip.pyx":174
+      /* "fpzip.pyx":181
  *     fpzip_write_close(fpz_ptr)
  *     if data.dtype == np.float32:
  *       bufviewf = compression_buf             # <<<<<<<<<<<<<<
  *       bytes_out = bytearray(bufviewf[:header_bytes])
  *     else:
 */
-      __pyx_t_15 = __Pyx_PyObject_to_MemoryviewSlice_ds_float(((PyObject *)__pyx_v_compression_buf), PyBUF_WRITABLE); if (unlikely(!__pyx_t_15.memview)) __PYX_ERR(0, 174, __pyx_L1_error)
+      __pyx_t_15 = __Pyx_PyObject_to_MemoryviewSlice_ds_float(((PyObject *)__pyx_v_compression_buf), PyBUF_WRITABLE); if (unlikely(!__pyx_t_15.memview)) __PYX_ERR(0, 181, __pyx_L1_error)
       __pyx_v_bufviewf = __pyx_t_15;
       __pyx_t_15.memview = NULL;
       __pyx_t_15.data = NULL;
 
-      /* "fpzip.pyx":175
+      /* "fpzip.pyx":182
  *     if data.dtype == np.float32:
  *       bufviewf = compression_buf
  *       bytes_out = bytearray(bufviewf[:header_bytes])             # <<<<<<<<<<<<<<
  *     else:
  *       bufviewd = compression_buf
 */
-      __pyx_t_1 = NULL;
-      __pyx_t_9 = __Pyx_PyIndex_AsSsize_t(__pyx_v_header_bytes); if (unlikely((__pyx_t_9 == (Py_ssize_t)-1) && PyErr_Occurred())) __PYX_ERR(0, 175, __pyx_L1_error)
+      __pyx_t_3 = NULL;
+      __pyx_t_9 = __Pyx_PyIndex_AsSsize_t(__pyx_v_header_bytes); if (unlikely((__pyx_t_9 == (Py_ssize_t)-1) && PyErr_Occurred())) __PYX_ERR(0, 182, __pyx_L1_error)
       __pyx_t_16.data = __pyx_v_bufviewf.data;
       __pyx_t_16.memview = __pyx_v_bufviewf.memview;
       __pyx_t_12 = -1;
@@ -24176,25 +24225,25 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
     0,
     1) < 0))
 {
-    __PYX_ERR(0, 175, __pyx_L1_error)
+    __PYX_ERR(0, 182, __pyx_L1_error)
 }
 
 
-      __pyx_t_7 = __pyx_memoryview_fromslice(__pyx_t_16, 1, (PyObject *(*)(char *)) __pyx_memview_get_float, (int (*)(char *, PyObject *)) __pyx_memview_set_float, 0);; if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 175, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
+      __pyx_t_1 = __pyx_memoryview_fromslice(__pyx_t_16, 1, (PyObject *(*)(char *)) __pyx_memview_get_float, (int (*)(char *, PyObject *)) __pyx_memview_set_float, 0);; if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 182, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_1);
       __pyx_t_8 = 1;
       {
-        PyObject *__pyx_callargs[2] = {__pyx_t_1, __pyx_t_7};
+        PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_t_1};
         __pyx_t_6 = __Pyx_PyObject_FastCall((PyObject*)(&PyByteArray_Type), __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-        __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
-        __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-        if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 175, __pyx_L1_error)
+        __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+        __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+        if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 182, __pyx_L1_error)
         __Pyx_GOTREF(__pyx_t_6);
       }
       __pyx_v_bytes_out = ((PyObject*)__pyx_t_6);
       __pyx_t_6 = 0;
 
-      /* "fpzip.pyx":173
+      /* "fpzip.pyx":180
  *   if data.size == 0:
  *     fpzip_write_close(fpz_ptr)
  *     if data.dtype == np.float32:             # <<<<<<<<<<<<<<
@@ -24204,7 +24253,7 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
       goto __pyx_L17;
     }
 
-    /* "fpzip.pyx":177
+    /* "fpzip.pyx":184
  *       bytes_out = bytearray(bufviewf[:header_bytes])
  *     else:
  *       bufviewd = compression_buf             # <<<<<<<<<<<<<<
@@ -24212,20 +24261,20 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
  *     del compression_buf
 */
     /*else*/ {
-      __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_compression_buf), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 177, __pyx_L1_error)
+      __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_compression_buf), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 184, __pyx_L1_error)
       __pyx_v_bufviewd = __pyx_t_17;
       __pyx_t_17.memview = NULL;
       __pyx_t_17.data = NULL;
 
-      /* "fpzip.pyx":178
+      /* "fpzip.pyx":185
  *     else:
  *       bufviewd = compression_buf
  *       bytes_out = bytearray(bufviewd[:header_bytes])             # <<<<<<<<<<<<<<
  *     del compression_buf
  *     return bytes(bytes_out)
 */
-      __pyx_t_7 = NULL;
-      __pyx_t_9 = __Pyx_PyIndex_AsSsize_t(__pyx_v_header_bytes); if (unlikely((__pyx_t_9 == (Py_ssize_t)-1) && PyErr_Occurred())) __PYX_ERR(0, 178, __pyx_L1_error)
+      __pyx_t_1 = NULL;
+      __pyx_t_9 = __Pyx_PyIndex_AsSsize_t(__pyx_v_header_bytes); if (unlikely((__pyx_t_9 == (Py_ssize_t)-1) && PyErr_Occurred())) __PYX_ERR(0, 185, __pyx_L1_error)
       __pyx_t_18.data = __pyx_v_bufviewd.data;
       __pyx_t_18.memview = __pyx_v_bufviewd.memview;
       __pyx_t_12 = -1;
@@ -24243,19 +24292,19 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
     0,
     1) < 0))
 {
-    __PYX_ERR(0, 178, __pyx_L1_error)
+    __PYX_ERR(0, 185, __pyx_L1_error)
 }
 
 
-      __pyx_t_1 = __pyx_memoryview_fromslice(__pyx_t_18, 1, (PyObject *(*)(char *)) __pyx_memview_get_double, (int (*)(char *, PyObject *)) __pyx_memview_set_double, 0);; if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 178, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_1);
+      __pyx_t_3 = __pyx_memoryview_fromslice(__pyx_t_18, 1, (PyObject *(*)(char *)) __pyx_memview_get_double, (int (*)(char *, PyObject *)) __pyx_memview_set_double, 0);; if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 185, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_3);
       __pyx_t_8 = 1;
       {
-        PyObject *__pyx_callargs[2] = {__pyx_t_7, __pyx_t_1};
+        PyObject *__pyx_callargs[2] = {__pyx_t_1, __pyx_t_3};
         __pyx_t_6 = __Pyx_PyObject_FastCall((PyObject*)(&PyByteArray_Type), __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-        __Pyx_XDECREF(__pyx_t_7); __pyx_t_7 = 0;
-        __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-        if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 178, __pyx_L1_error)
+        __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
+        __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+        if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 185, __pyx_L1_error)
         __Pyx_GOTREF(__pyx_t_6);
       }
       __pyx_v_bytes_out = ((PyObject*)__pyx_t_6);
@@ -24263,7 +24312,7 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
     }
     __pyx_L17:;
 
-    /* "fpzip.pyx":179
+    /* "fpzip.pyx":186
  *       bufviewd = compression_buf
  *       bytes_out = bytearray(bufviewd[:header_bytes])
  *     del compression_buf             # <<<<<<<<<<<<<<
@@ -24272,20 +24321,20 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
 */
     __Pyx_DECREF((PyObject *)__pyx_v_compression_buf); __pyx_v_compression_buf = 0;
 
-    /* "fpzip.pyx":180
+    /* "fpzip.pyx":187
  *       bytes_out = bytearray(bufviewd[:header_bytes])
  *     del compression_buf
  *     return bytes(bytes_out)             # <<<<<<<<<<<<<<
  * 
  *   if data.dtype == np.float32:
 */
-    __pyx_t_1 = NULL;
+    __pyx_t_3 = NULL;
     __pyx_t_8 = 1;
     {
-      PyObject *__pyx_callargs[2] = {__pyx_t_1, __pyx_v_bytes_out};
+      PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_v_bytes_out};
       __pyx_t_6 = __Pyx_PyObject_FastCall((PyObject*)(&PyBytes_Type), __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-      __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
-      if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 180, __pyx_L1_error)
+      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
+      if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 187, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
     }
     {
@@ -24299,7 +24348,7 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
     __pyx_t_6 = 0;
     goto __pyx_L0;
 
-    /* "fpzip.pyx":171
+    /* "fpzip.pyx":178
  *   cdef double[:] bufviewd
  * 
  *   if data.size == 0:             # <<<<<<<<<<<<<<
@@ -24308,39 +24357,39 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
 */
   }
 
-  /* "fpzip.pyx":182
+  /* "fpzip.pyx":189
  *     return bytes(bytes_out)
  * 
  *   if data.dtype == np.float32:             # <<<<<<<<<<<<<<
  *     arr_memviewf = data
  *     outbytes = fpzip_write(fpz_ptr, <void*>&arr_memviewf[0,0,0,0])
 */
-  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_dtype); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 182, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_v_data, __pyx_mstate_global->__pyx_n_u_dtype); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 189, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
-  __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 182, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 189, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_3);
+  __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_float32); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 189, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  __pyx_t_7 = __Pyx_PyObject_GetAttrStr(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_float32); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 182, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_7);
-  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-  __pyx_t_5 = __Pyx_PyObject_CompareBoolEq_object_object(__pyx_t_6, __pyx_t_7, Py_EQ); if (unlikely((__pyx_t_5 < 0))) __PYX_ERR(0, 182, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+  __pyx_t_5 = __Pyx_PyObject_CompareBoolEq_object_object(__pyx_t_6, __pyx_t_1, Py_EQ); if (unlikely((__pyx_t_5 < 0))) __PYX_ERR(0, 189, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-  __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
+  __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
   if (__pyx_t_5) {
 
 
-    /* "fpzip.pyx":183
+    /* "fpzip.pyx":190
  * 
  *   if data.dtype == np.float32:
  *     arr_memviewf = data             # <<<<<<<<<<<<<<
  *     outbytes = fpzip_write(fpz_ptr, <void*>&arr_memviewf[0,0,0,0])
  *     bufviewf = compression_buf
 */
-    __pyx_t_19 = __Pyx_PyObject_to_MemoryviewSlice_dsdsdsds_float(__pyx_v_data, PyBUF_WRITABLE); if (unlikely(!__pyx_t_19.memview)) __PYX_ERR(0, 183, __pyx_L1_error)
+    __pyx_t_19 = __Pyx_PyObject_to_MemoryviewSlice_dsdsdsds_float(__pyx_v_data, PyBUF_WRITABLE); if (unlikely(!__pyx_t_19.memview)) __PYX_ERR(0, 190, __pyx_L1_error)
     __pyx_v_arr_memviewf = __pyx_t_19;
     __pyx_t_19.memview = NULL;
     __pyx_t_19.data = NULL;
 
-    /* "fpzip.pyx":184
+    /* "fpzip.pyx":191
  *   if data.dtype == np.float32:
  *     arr_memviewf = data
  *     outbytes = fpzip_write(fpz_ptr, <void*>&arr_memviewf[0,0,0,0])             # <<<<<<<<<<<<<<
@@ -24370,23 +24419,23 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
     } else if (unlikely(__pyx_t_23 >= __pyx_v_arr_memviewf.shape[3])) __pyx_t_12 = 3;
     if (unlikely(__pyx_t_12 != -1)) {
       __Pyx_RaiseBufferIndexError(__pyx_t_12);
-      __PYX_ERR(0, 184, __pyx_L1_error)
+      __PYX_ERR(0, 191, __pyx_L1_error)
     }
     __pyx_v_outbytes = fpzip_write(__pyx_v_fpz_ptr, ((void *)(&(*((float *) ( /* dim=3 */ (( /* dim=2 */ (( /* dim=1 */ (( /* dim=0 */ (__pyx_v_arr_memviewf.data + __pyx_t_20 * __pyx_v_arr_memviewf.strides[0]) ) + __pyx_t_21 * __pyx_v_arr_memviewf.strides[1]) ) + __pyx_t_22 * __pyx_v_arr_memviewf.strides[2]) ) + __pyx_t_23 * __pyx_v_arr_memviewf.strides[3]) ))))));
 
-    /* "fpzip.pyx":185
+    /* "fpzip.pyx":192
  *     arr_memviewf = data
  *     outbytes = fpzip_write(fpz_ptr, <void*>&arr_memviewf[0,0,0,0])
  *     bufviewf = compression_buf             # <<<<<<<<<<<<<<
  *     bytes_out = bytearray(bufviewf[:outbytes])[:outbytes]
  *   else:
 */
-    __pyx_t_15 = __Pyx_PyObject_to_MemoryviewSlice_ds_float(((PyObject *)__pyx_v_compression_buf), PyBUF_WRITABLE); if (unlikely(!__pyx_t_15.memview)) __PYX_ERR(0, 185, __pyx_L1_error)
+    __pyx_t_15 = __Pyx_PyObject_to_MemoryviewSlice_ds_float(((PyObject *)__pyx_v_compression_buf), PyBUF_WRITABLE); if (unlikely(!__pyx_t_15.memview)) __PYX_ERR(0, 192, __pyx_L1_error)
     __pyx_v_bufviewf = __pyx_t_15;
     __pyx_t_15.memview = NULL;
     __pyx_t_15.data = NULL;
 
-    /* "fpzip.pyx":186
+    /* "fpzip.pyx":193
  *     outbytes = fpzip_write(fpz_ptr, <void*>&arr_memviewf[0,0,0,0])
  *     bufviewf = compression_buf
  *     bytes_out = bytearray(bufviewf[:outbytes])[:outbytes]             # <<<<<<<<<<<<<<
@@ -24411,27 +24460,27 @@ static PyObject *__pyx_pf_5fpzip_6_try_compress(CYTHON_UNUSED PyObject *__pyx_se
     0,
     1) < 0))
 {
-    __PYX_ERR(0, 186, __pyx_L1_error)
+    __PYX_ERR(0, 193, __pyx_L1_error)
 }
 
-__pyx_t_1 = __pyx_memoryview_fromslice(__pyx_t_16, 1, (PyObject *(*)(char *)) __pyx_memview_get_float, (int (*)(char *, PyObject *)) __pyx_memview_set_float, 0);; if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 186, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
+__pyx_t_3 = __pyx_memoryview_fromslice(__pyx_t_16, 1, (PyObject *(*)(char *)) __pyx_memview_get_float, (int (*)(char *, PyObject *)) __pyx_memview_set_float, 0);; if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 193, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_3);
     __pyx_t_8 = 1;
     {
-      PyObject *__pyx_callargs[2] = {__pyx_t_6, __pyx_t_1};
-      __pyx_t_7 = __Pyx_PyObject_FastCall((PyObject*)(&PyByteArray_Type), __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      PyObject *__pyx_callargs[2] = {__pyx_t_6, __pyx_t_3};
+      __pyx_t_1 = __Pyx_PyObject_FastCall((PyObject*)(&PyByteArray_Type), __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_6); __pyx_t_6 = 0;
-      __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-      if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 186, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_7);
+      __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 193, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_1);
     }
-    __pyx_t_1 = PySequence_GetSlice(__pyx_t_7, 0, __pyx_v_outbytes); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 186, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_1);
-    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-    __pyx_v_bytes_out = ((PyObject*)__pyx_t_1);
-    __pyx_t_1 = 0;
+    __pyx_t_3 = PySequence_GetSlice(__pyx_t_1, 0, __pyx_v_outbytes); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 193, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_3);
+    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+    __pyx_v_bytes_out = ((PyObject*)__pyx_t_3);
+    __pyx_t_3 = 0;
 
-    /* "fpzip.pyx":182
+    /* "fpzip.pyx":189
  *     return bytes(bytes_out)
  * 
  *   if data.dtype == np.float32:             # <<<<<<<<<<<<<<
@@ -24441,7 +24490,7 @@ __pyx_t_1 = __pyx_memoryview_fromslice(__pyx_t_16, 1, (PyObject *(*)(char *)) __
     goto __pyx_L18;
   }
 
-  /* "fpzip.pyx":188
+  /* "fpzip.pyx":195
  *     bytes_out = bytearray(bufviewf[:outbytes])[:outbytes]
  *   else:
  *     arr_memviewd = data             # <<<<<<<<<<<<<<
@@ -24449,12 +24498,12 @@ __pyx_t_1 = __pyx_memoryview_fromslice(__pyx_t_16, 1, (PyObject *(*)(char *)) __
  *     bufviewd = compression_buf
 */
   /*else*/ {
-    __pyx_t_24 = __Pyx_PyObject_to_MemoryviewSlice_dsdsdsds_double(__pyx_v_data, PyBUF_WRITABLE); if (unlikely(!__pyx_t_24.memview)) __PYX_ERR(0, 188, __pyx_L1_error)
+    __pyx_t_24 = __Pyx_PyObject_to_MemoryviewSlice_dsdsdsds_double(__pyx_v_data, PyBUF_WRITABLE); if (unlikely(!__pyx_t_24.memview)) __PYX_ERR(0, 195, __pyx_L1_error)
     __pyx_v_arr_memviewd = __pyx_t_24;
     __pyx_t_24.memview = NULL;
     __pyx_t_24.data = NULL;
 
-    /* "fpzip.pyx":189
+    /* "fpzip.pyx":196
  *   else:
  *     arr_memviewd = data
  *     outbytes = fpzip_write(fpz_ptr, <void*>&arr_memviewd[0,0,0,0])             # <<<<<<<<<<<<<<
@@ -24484,30 +24533,30 @@ __pyx_t_1 = __pyx_memoryview_fromslice(__pyx_t_16, 1, (PyObject *(*)(char *)) __
     } else if (unlikely(__pyx_t_20 >= __pyx_v_arr_memviewd.shape[3])) __pyx_t_12 = 3;
     if (unlikely(__pyx_t_12 != -1)) {
       __Pyx_RaiseBufferIndexError(__pyx_t_12);
-      __PYX_ERR(0, 189, __pyx_L1_error)
+      __PYX_ERR(0, 196, __pyx_L1_error)
     }
     __pyx_v_outbytes = fpzip_write(__pyx_v_fpz_ptr, ((void *)(&(*((double *) ( /* dim=3 */ (( /* dim=2 */ (( /* dim=1 */ (( /* dim=0 */ (__pyx_v_arr_memviewd.data + __pyx_t_23 * __pyx_v_arr_memviewd.strides[0]) ) + __pyx_t_22 * __pyx_v_arr_memviewd.strides[1]) ) + __pyx_t_21 * __pyx_v_arr_memviewd.strides[2]) ) + __pyx_t_20 * __pyx_v_arr_memviewd.strides[3]) ))))));
 
-    /* "fpzip.pyx":190
+    /* "fpzip.pyx":197
  *     arr_memviewd = data
  *     outbytes = fpzip_write(fpz_ptr, <void*>&arr_memviewd[0,0,0,0])
  *     bufviewd = compression_buf             # <<<<<<<<<<<<<<
  *     bytes_out = bytearray(bufviewd[:outbytes])[:outbytes]
  * 
 */
-    __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_compression_buf), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 190, __pyx_L1_error)
+    __pyx_t_17 = __Pyx_PyObject_to_MemoryviewSlice_ds_double(((PyObject *)__pyx_v_compression_buf), PyBUF_WRITABLE); if (unlikely(!__pyx_t_17.memview)) __PYX_ERR(0, 197, __pyx_L1_error)
     __pyx_v_bufviewd = __pyx_t_17;
     __pyx_t_17.memview = NULL;
     __pyx_t_17.data = NULL;
 
-    /* "fpzip.pyx":191
+    /* "fpzip.pyx":198
  *     outbytes = fpzip_write(fpz_ptr, <void*>&arr_memviewd[0,0,0,0])
  *     bufviewd = compression_buf
  *     bytes_out = bytearray(bufviewd[:outbytes])[:outbytes]             # <<<<<<<<<<<<<<
  * 
  *   del compression_buf
 */
-    __pyx_t_7 = NULL;
+    __pyx_t_1 = NULL;
     __pyx_t_18.data = __pyx_v_bufviewd.data;
     __pyx_t_18.memview = __pyx_v_bufviewd.memview;
     __pyx_t_12 = -1;
@@ -24525,29 +24574,29 @@ __pyx_t_1 = __pyx_memoryview_fromslice(__pyx_t_16, 1, (PyObject *(*)(char *)) __
     0,
     1) < 0))
 {
-    __PYX_ERR(0, 191, __pyx_L1_error)
+    __PYX_ERR(0, 198, __pyx_L1_error)
 }
 
-__pyx_t_6 = __pyx_memoryview_fromslice(__pyx_t_18, 1, (PyObject *(*)(char *)) __pyx_memview_get_double, (int (*)(char *, PyObject *)) __pyx_memview_set_double, 0);; if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 191, __pyx_L1_error)
+__pyx_t_6 = __pyx_memoryview_fromslice(__pyx_t_18, 1, (PyObject *(*)(char *)) __pyx_memview_get_double, (int (*)(char *, PyObject *)) __pyx_memview_set_double, 0);; if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 198, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
     __pyx_t_8 = 1;
     {
-      PyObject *__pyx_callargs[2] = {__pyx_t_7, __pyx_t_6};
-      __pyx_t_1 = __Pyx_PyObject_FastCall((PyObject*)(&PyByteArray_Type), __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-      __Pyx_XDECREF(__pyx_t_7); __pyx_t_7 = 0;
+      PyObject *__pyx_callargs[2] = {__pyx_t_1, __pyx_t_6};
+      __pyx_t_3 = __Pyx_PyObject_FastCall((PyObject*)(&PyByteArray_Type), __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
       __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 191, __pyx_L1_error)
-      __Pyx_GOTREF(__pyx_t_1);
+      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 198, __pyx_L1_error)
+      __Pyx_GOTREF(__pyx_t_3);
     }
-    __pyx_t_6 = PySequence_GetSlice(__pyx_t_1, 0, __pyx_v_outbytes); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 191, __pyx_L1_error)
+    __pyx_t_6 = PySequence_GetSlice(__pyx_t_3, 0, __pyx_v_outbytes); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 198, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
-    __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __pyx_v_bytes_out = ((PyObject*)__pyx_t_6);
     __pyx_t_6 = 0;
   }
   __pyx_L18:;
 
-  /* "fpzip.pyx":193
+  /* "fpzip.pyx":200
  *     bytes_out = bytearray(bufviewd[:outbytes])[:outbytes]
  * 
  *   del compression_buf             # <<<<<<<<<<<<<<
@@ -24556,7 +24605,7 @@ __pyx_t_6 = __pyx_memoryview_fromslice(__pyx_t_18, 1, (PyObject *(*)(char *)) __
 */
   __Pyx_DECREF((PyObject *)__pyx_v_compression_buf); __pyx_v_compression_buf = 0;
 
-  /* "fpzip.pyx":194
+  /* "fpzip.pyx":201
  * 
  *   del compression_buf
  *   fpzip_write_close(fpz_ptr)             # <<<<<<<<<<<<<<
@@ -24565,7 +24614,7 @@ __pyx_t_6 = __pyx_memoryview_fromslice(__pyx_t_18, 1, (PyObject *(*)(char *)) __
 */
   fpzip_write_close(__pyx_v_fpz_ptr);
 
-  /* "fpzip.pyx":196
+  /* "fpzip.pyx":203
  *   fpzip_write_close(fpz_ptr)
  * 
  *   if outbytes == 0:             # <<<<<<<<<<<<<<
@@ -24577,53 +24626,53 @@ __pyx_t_6 = __pyx_memoryview_fromslice(__pyx_t_18, 1, (PyObject *(*)(char *)) __
   if (unlikely(__pyx_t_5)) {
 
 
-    /* "fpzip.pyx":197
+    /* "fpzip.pyx":204
  * 
  *   if outbytes == 0:
  *     raise FpzipWriteError("Compression failed. %s" % FPZ_ERROR_STRINGS[fpzip_errno])             # <<<<<<<<<<<<<<
  * 
  *   return bytes(bytes_out)
 */
-    __pyx_t_1 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_FpzipWriteError); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 197, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_7);
-    __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_FPZ_ERROR_STRINGS); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 197, __pyx_L1_error)
+    __pyx_t_3 = NULL;
+    __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_FpzipWriteError); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 204, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_1);
+    __Pyx_GetModuleGlobalName(__pyx_t_4, __pyx_mstate_global->__pyx_n_u_FPZ_ERROR_STRINGS); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 204, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_4);
-    __pyx_t_14 = __Pyx_PyLong_From_fpzipError(fpzip_errno); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 197, __pyx_L1_error)
+    __pyx_t_14 = __Pyx_PyLong_From_fpzipError(fpzip_errno); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 204, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_14);
-    __pyx_t_3 = __Pyx_PyObject_GetItem(__pyx_t_4, __pyx_t_14); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 197, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_3);
+    __pyx_t_7 = __Pyx_PyObject_GetItem(__pyx_t_4, __pyx_t_14); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 204, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_7);
     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
     __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
-    __pyx_t_14 = __Pyx_PyUnicode_FormatSafe(__pyx_mstate_global->__pyx_kp_u_Compression_failed_s, __pyx_t_3); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 197, __pyx_L1_error)
+    __pyx_t_14 = __Pyx_PyUnicode_FormatSafe(__pyx_mstate_global->__pyx_kp_u_Compression_failed_s, __pyx_t_7); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 204, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_14);
-    __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
+    __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __pyx_t_8 = 1;
     #if CYTHON_UNPACK_METHODS
-    if (unlikely(PyMethod_Check(__pyx_t_7))) {
-      __pyx_t_1 = PyMethod_GET_SELF(__pyx_t_7);
-      assert(__pyx_t_1);
-      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_7);
-      __Pyx_INCREF(__pyx_t_1);
+    if (unlikely(PyMethod_Check(__pyx_t_1))) {
+      __pyx_t_3 = PyMethod_GET_SELF(__pyx_t_1);
+      assert(__pyx_t_3);
+      PyObject* __pyx__function = PyMethod_GET_FUNCTION(__pyx_t_1);
+      __Pyx_INCREF(__pyx_t_3);
       __Pyx_INCREF(__pyx__function);
-      __Pyx_DECREF_SET(__pyx_t_7, __pyx__function);
+      __Pyx_DECREF_SET(__pyx_t_1, __pyx__function);
       __pyx_t_8 = 0;
     }
     #endif
     {
-      PyObject *__pyx_callargs[2] = {__pyx_t_1, __pyx_t_14};
-      __pyx_t_6 = __Pyx_PyObject_FastCall((PyObject*)__pyx_t_7, __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-      __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
+      PyObject *__pyx_callargs[2] = {__pyx_t_3, __pyx_t_14};
+      __pyx_t_6 = __Pyx_PyObject_FastCall((PyObject*)__pyx_t_1, __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
+      __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
       __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
-      __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 197, __pyx_L1_error)
+      __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
+      if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 204, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_6);
     }
     __Pyx_Raise(__pyx_t_6, 0, 0, 0);
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
-    __PYX_ERR(0, 197, __pyx_L1_error)
+    __PYX_ERR(0, 204, __pyx_L1_error)
 
-    /* "fpzip.pyx":196
+    /* "fpzip.pyx":203
  *   fpzip_write_close(fpz_ptr)
  * 
  *   if outbytes == 0:             # <<<<<<<<<<<<<<
@@ -24632,20 +24681,20 @@ __pyx_t_6 = __pyx_memoryview_fromslice(__pyx_t_18, 1, (PyObject *(*)(char *)) __
 */
   }
 
-  /* "fpzip.pyx":199
+  /* "fpzip.pyx":206
  *     raise FpzipWriteError("Compression failed. %s" % FPZ_ERROR_STRINGS[fpzip_errno])
  * 
  *   return bytes(bytes_out)             # <<<<<<<<<<<<<<
  * 
  * def decompress(bytes encoded, order='C'):
 */
-  __pyx_t_7 = NULL;
+  __pyx_t_1 = NULL;
   __pyx_t_8 = 1;
   {
-    PyObject *__pyx_callargs[2] = {__pyx_t_7, __pyx_v_bytes_out};
+    PyObject *__pyx_callargs[2] = {__pyx_t_1, __pyx_v_bytes_out};
     __pyx_t_6 = __Pyx_PyObject_FastCall((PyObject*)(&PyBytes_Type), __pyx_callargs+__pyx_t_8, (2-__pyx_t_8) | (__pyx_t_8*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
-    __Pyx_XDECREF(__pyx_t_7); __pyx_t_7 = 0;
-    if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 199, __pyx_L1_error)
+    __Pyx_XDECREF(__pyx_t_1); __pyx_t_1 = 0;
+    if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 206, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_6);
   }
   {
@@ -24684,6 +24733,7 @@ __pyx_t_6 = __pyx_memoryview_fromslice(__pyx_t_18, 1, (PyObject *(*)(char *)) __
   __pyx_L0:;
   __Pyx_XDECREF(__pyx_v_header_bytes);
 
+
   __Pyx_XDECREF((PyObject *)__pyx_v_compression_buf);
 
   __Pyx_XDECREF(__pyx_v_shape);
@@ -24700,7 +24750,7 @@ __pyx_t_6 = __pyx_memoryview_fromslice(__pyx_t_18, 1, (PyObject *(*)(char *)) __
   return __pyx_r;
 }
 
-/* "fpzip.pyx":201
+/* "fpzip.pyx":208
  *   return bytes(bytes_out)
  * 
  * def decompress(bytes encoded, order='C'):             # <<<<<<<<<<<<<<
@@ -24749,35 +24799,35 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   {
     PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_encoded,&__pyx_mstate_global->__pyx_n_u_order,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
-    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 201, __pyx_L3_error)
+    if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 208, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 201, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 208, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 201, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 208, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  0: break;
         default: goto __pyx_L5_argtuple_error;
       }
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
-      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "decompress", 0) < (0)) __PYX_ERR(0, 201, __pyx_L3_error)
+      if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "decompress", 0) < (0)) __PYX_ERR(0, 208, __pyx_L3_error)
       if (!values[1]) values[1] = __Pyx_NewRef(((PyObject *)((PyObject*)__pyx_mstate_global->__pyx_n_u_C)));
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("decompress", 0, 1, 2, i); __PYX_ERR(0, 201, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("decompress", 0, 1, 2, i); __PYX_ERR(0, 208, __pyx_L3_error) }
       }
     } else {
       switch (__pyx_nargs) {
         case  2:
         values[1] = __Pyx_ArgRef_FASTCALL(__pyx_args, 1);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 201, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[1])) __PYX_ERR(0, 208, __pyx_L3_error)
         CYTHON_FALLTHROUGH;
         case  1:
         values[0] = __Pyx_ArgRef_FASTCALL(__pyx_args, 0);
-        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 201, __pyx_L3_error)
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[0])) __PYX_ERR(0, 208, __pyx_L3_error)
         break;
         default: goto __pyx_L5_argtuple_error;
       }
@@ -24788,7 +24838,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("decompress", 0, 1, 2, __pyx_nargs); __PYX_ERR(0, 201, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("decompress", 0, 1, 2, __pyx_nargs); __PYX_ERR(0, 208, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -24799,7 +24849,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_encoded), (&PyBytes_Type), 1, "encoded", 1))) __PYX_ERR(0, 201, __pyx_L1_error)
+  if (unlikely(!__Pyx_ArgTypeTest(((PyObject *)__pyx_v_encoded), (&PyBytes_Type), 1, "encoded", 1))) __PYX_ERR(0, 208, __pyx_L1_error)
   __pyx_r = __pyx_pf_5fpzip_8decompress(__pyx_self, __pyx_v_encoded, __pyx_v_order);
 
   /* function exit code */
@@ -24851,7 +24901,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
   __Pyx_RefNannySetupContext("decompress", 0);
   __Pyx_INCREF(__pyx_v_order);
 
-  /* "fpzip.pyx":212
+  /* "fpzip.pyx":219
  *   array.
  *   """
  *   order = validate_order(order)             # <<<<<<<<<<<<<<
@@ -24859,7 +24909,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
  *   # line below necessary to convert from PyObject to a naked pointer
 */
   __pyx_t_2 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_validate_order); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 212, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_validate_order); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 219, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
   __pyx_t_4 = 1;
   #if CYTHON_UNPACK_METHODS
@@ -24878,13 +24928,13 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
     __pyx_t_1 = __Pyx_PyObject_FastCall((PyObject*)__pyx_t_3, __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
     __Pyx_XDECREF(__pyx_t_2); __pyx_t_2 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 212, __pyx_L1_error)
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 219, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
   }
   __Pyx_DECREF_SET(__pyx_v_order, __pyx_t_1);
   __pyx_t_1 = 0;
 
-  /* "fpzip.pyx":215
+  /* "fpzip.pyx":222
  * 
  *   # line below necessary to convert from PyObject to a naked pointer
  *   cdef unsigned char *encodedptr = <unsigned char*>encoded             # <<<<<<<<<<<<<<
@@ -24893,13 +24943,13 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
 */
   if (unlikely(__pyx_v_encoded == Py_None)) {
     PyErr_SetString(PyExc_TypeError, "expected bytes, NoneType found");
-    __PYX_ERR(0, 215, __pyx_L1_error)
+    __PYX_ERR(0, 222, __pyx_L1_error)
   }
-  __pyx_t_5 = __Pyx_PyBytes_AsWritableUString(__pyx_v_encoded); if (unlikely((!__pyx_t_5) && PyErr_Occurred())) __PYX_ERR(0, 215, __pyx_L1_error)
+  __pyx_t_5 = __Pyx_PyBytes_AsWritableUString(__pyx_v_encoded); if (unlikely((!__pyx_t_5) && PyErr_Occurred())) __PYX_ERR(0, 222, __pyx_L1_error)
   __pyx_v_encodedptr = ((unsigned char *)__pyx_t_5);
 
 
-  /* "fpzip.pyx":216
+  /* "fpzip.pyx":223
  *   # line below necessary to convert from PyObject to a naked pointer
  *   cdef unsigned char *encodedptr = <unsigned char*>encoded
  *   cdef FPZ* fpz_ptr = fpzip_read_from_buffer(<void*>encodedptr)             # <<<<<<<<<<<<<<
@@ -24908,7 +24958,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
 */
   __pyx_v_fpz_ptr = fpzip_read_from_buffer(((void *)__pyx_v_encodedptr));
 
-  /* "fpzip.pyx":218
+  /* "fpzip.pyx":225
  *   cdef FPZ* fpz_ptr = fpzip_read_from_buffer(<void*>encodedptr)
  * 
  *   if fpzip_read_header(fpz_ptr) == 0:             # <<<<<<<<<<<<<<
@@ -24920,7 +24970,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
   if (unlikely(__pyx_t_6)) {
 
 
-    /* "fpzip.pyx":219
+    /* "fpzip.pyx":226
  * 
  *   if fpzip_read_header(fpz_ptr) == 0:
  *     raise FpzipReadError("cannot read header: %s" % FPZ_ERROR_STRINGS[fpzip_errno])             # <<<<<<<<<<<<<<
@@ -24928,17 +24978,17 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
  *   cdef char fptype = b'f' if fpz_ptr[0].type == 0 else b'd'
 */
     __pyx_t_3 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_FpzipReadError); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 219, __pyx_L1_error)
+    __Pyx_GetModuleGlobalName(__pyx_t_2, __pyx_mstate_global->__pyx_n_u_FpzipReadError); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 226, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_2);
-    __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_FPZ_ERROR_STRINGS); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 219, __pyx_L1_error)
+    __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_FPZ_ERROR_STRINGS); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 226, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_7);
-    __pyx_t_8 = __Pyx_PyLong_From_fpzipError(fpzip_errno); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 219, __pyx_L1_error)
+    __pyx_t_8 = __Pyx_PyLong_From_fpzipError(fpzip_errno); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 226, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_8);
-    __pyx_t_9 = __Pyx_PyObject_GetItem(__pyx_t_7, __pyx_t_8); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 219, __pyx_L1_error)
+    __pyx_t_9 = __Pyx_PyObject_GetItem(__pyx_t_7, __pyx_t_8); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 226, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_9);
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-    __pyx_t_8 = __Pyx_PyUnicode_FormatSafe(__pyx_mstate_global->__pyx_kp_u_cannot_read_header_s, __pyx_t_9); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 219, __pyx_L1_error)
+    __pyx_t_8 = __Pyx_PyUnicode_FormatSafe(__pyx_mstate_global->__pyx_kp_u_cannot_read_header_s, __pyx_t_9); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 226, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_8);
     __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
     __pyx_t_4 = 1;
@@ -24959,14 +25009,14 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
       __Pyx_XDECREF(__pyx_t_3); __pyx_t_3 = 0;
       __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
       __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 219, __pyx_L1_error)
+      if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 226, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_1);
     }
     __Pyx_Raise(__pyx_t_1, 0, 0, 0);
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-    __PYX_ERR(0, 219, __pyx_L1_error)
+    __PYX_ERR(0, 226, __pyx_L1_error)
 
-    /* "fpzip.pyx":218
+    /* "fpzip.pyx":225
  *   cdef FPZ* fpz_ptr = fpzip_read_from_buffer(<void*>encodedptr)
  * 
  *   if fpzip_read_header(fpz_ptr) == 0:             # <<<<<<<<<<<<<<
@@ -24975,7 +25025,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
 */
   }
 
-  /* "fpzip.pyx":221
+  /* "fpzip.pyx":228
  *     raise FpzipReadError("cannot read header: %s" % FPZ_ERROR_STRINGS[fpzip_errno])
  * 
  *   cdef char fptype = b'f' if fpz_ptr[0].type == 0 else b'd'             # <<<<<<<<<<<<<<
@@ -24994,25 +25044,25 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
 
   __pyx_v_fptype = __pyx_t_10;
 
-  /* "fpzip.pyx":222
+  /* "fpzip.pyx":229
  * 
  *   cdef char fptype = b'f' if fpz_ptr[0].type == 0 else b'd'
  *   nx, ny, nz, nf = fpz_ptr[0].nx, fpz_ptr[0].ny, fpz_ptr[0].nz, fpz_ptr[0].nf             # <<<<<<<<<<<<<<
  * 
  *   cdef array.array buf = allocate(fptype, nx * ny * nz * nf)
 */
-  __pyx_t_1 = __Pyx_PyLong_From_int((__pyx_v_fpz_ptr[0]).nx); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 222, __pyx_L1_error)
+  __pyx_t_1 = __Pyx_PyLong_From_int((__pyx_v_fpz_ptr[0]).nx); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 229, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_1);
-  if (__Pyx_PyInt_FromNumber(&__pyx_t_1, NULL, 0) < (0)) __PYX_ERR(0, 222, __pyx_L1_error)
-  __pyx_t_2 = __Pyx_PyLong_From_int((__pyx_v_fpz_ptr[0]).ny); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 222, __pyx_L1_error)
+  if (__Pyx_PyInt_FromNumber(&__pyx_t_1, NULL, 0) < (0)) __PYX_ERR(0, 229, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyLong_From_int((__pyx_v_fpz_ptr[0]).ny); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 229, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
-  if (__Pyx_PyInt_FromNumber(&__pyx_t_2, NULL, 0) < (0)) __PYX_ERR(0, 222, __pyx_L1_error)
-  __pyx_t_8 = __Pyx_PyLong_From_int((__pyx_v_fpz_ptr[0]).nz); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 222, __pyx_L1_error)
+  if (__Pyx_PyInt_FromNumber(&__pyx_t_2, NULL, 0) < (0)) __PYX_ERR(0, 229, __pyx_L1_error)
+  __pyx_t_8 = __Pyx_PyLong_From_int((__pyx_v_fpz_ptr[0]).nz); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 229, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_8);
-  if (__Pyx_PyInt_FromNumber(&__pyx_t_8, NULL, 0) < (0)) __PYX_ERR(0, 222, __pyx_L1_error)
-  __pyx_t_3 = __Pyx_PyLong_From_int((__pyx_v_fpz_ptr[0]).nf); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 222, __pyx_L1_error)
+  if (__Pyx_PyInt_FromNumber(&__pyx_t_8, NULL, 0) < (0)) __PYX_ERR(0, 229, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyLong_From_int((__pyx_v_fpz_ptr[0]).nf); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 229, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  if (__Pyx_PyInt_FromNumber(&__pyx_t_3, NULL, 0) < (0)) __PYX_ERR(0, 222, __pyx_L1_error)
+  if (__Pyx_PyInt_FromNumber(&__pyx_t_3, NULL, 0) < (0)) __PYX_ERR(0, 229, __pyx_L1_error)
   __pyx_v_nx = ((PyObject*)__pyx_t_1);
   __pyx_t_1 = 0;
   __pyx_v_ny = ((PyObject*)__pyx_t_2);
@@ -25022,32 +25072,32 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
   __pyx_v_nf = ((PyObject*)__pyx_t_3);
   __pyx_t_3 = 0;
 
-  /* "fpzip.pyx":224
+  /* "fpzip.pyx":231
  *   nx, ny, nz, nf = fpz_ptr[0].nx, fpz_ptr[0].ny, fpz_ptr[0].nz, fpz_ptr[0].nf
  * 
  *   cdef array.array buf = allocate(fptype, nx * ny * nz * nf)             # <<<<<<<<<<<<<<
  * 
  *   cdef size_t read_bytes = 0;
 */
-  __pyx_t_3 = __Pyx_PyLong_From_char(__pyx_v_fptype); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 224, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyLong_From_char(__pyx_v_fptype); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 231, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_8 = __Pyx_PyNumber_Multiply_int_int(__pyx_v_nx, __pyx_v_ny); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 224, __pyx_L1_error)
+  __pyx_t_8 = __Pyx_PyNumber_Multiply_int_int(__pyx_v_nx, __pyx_v_ny); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 231, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_8);
-  __pyx_t_2 = __Pyx_PyNumber_Multiply_int_int(__pyx_t_8, __pyx_v_nz); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 224, __pyx_L1_error)
+  __pyx_t_2 = __Pyx_PyNumber_Multiply_int_int(__pyx_t_8, __pyx_v_nz); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 231, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-  __pyx_t_8 = __Pyx_PyNumber_Multiply_int_int(__pyx_t_2, __pyx_v_nf); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 224, __pyx_L1_error)
+  __pyx_t_8 = __Pyx_PyNumber_Multiply_int_int(__pyx_t_2, __pyx_v_nf); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 231, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_8);
   __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-  __pyx_t_2 = __pyx_f_5fpzip_allocate(__pyx_t_3, __pyx_t_8, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 224, __pyx_L1_error)
+  __pyx_t_2 = __pyx_f_5fpzip_allocate(__pyx_t_3, __pyx_t_8, 0); if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 231, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_2);
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-  if (!(likely(((__pyx_t_2) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_2, __pyx_mstate_global->__pyx_ptype_7cpython_5array_array))))) __PYX_ERR(0, 224, __pyx_L1_error)
+  if (!(likely(((__pyx_t_2) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_2, __pyx_mstate_global->__pyx_ptype_7cpython_5array_array))))) __PYX_ERR(0, 231, __pyx_L1_error)
   __pyx_v_buf = ((arrayobject *)__pyx_t_2);
   __pyx_t_2 = 0;
 
-  /* "fpzip.pyx":226
+  /* "fpzip.pyx":233
  *   cdef array.array buf = allocate(fptype, nx * ny * nz * nf)
  * 
  *   cdef size_t read_bytes = 0;             # <<<<<<<<<<<<<<
@@ -25056,7 +25106,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
 */
   __pyx_v_read_bytes = 0;
 
-  /* "fpzip.pyx":227
+  /* "fpzip.pyx":234
  * 
  *   cdef size_t read_bytes = 0;
  *   if fptype == b'f':             # <<<<<<<<<<<<<<
@@ -25068,7 +25118,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
   if (__pyx_t_6) {
 
 
-    /* "fpzip.pyx":228
+    /* "fpzip.pyx":235
  *   cdef size_t read_bytes = 0;
  *   if fptype == b'f':
  *     read_bytes = fpzip_read(fpz_ptr, buf.data.as_floats)             # <<<<<<<<<<<<<<
@@ -25077,7 +25127,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
 */
     __pyx_v_read_bytes = fpzip_read(__pyx_v_fpz_ptr, __pyx_f_7cpython_5array_5array_4data___get__(__pyx_v_buf).as_floats);
 
-    /* "fpzip.pyx":227
+    /* "fpzip.pyx":234
  * 
  *   cdef size_t read_bytes = 0;
  *   if fptype == b'f':             # <<<<<<<<<<<<<<
@@ -25087,7 +25137,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
     goto __pyx_L4;
   }
 
-  /* "fpzip.pyx":230
+  /* "fpzip.pyx":237
  *     read_bytes = fpzip_read(fpz_ptr, buf.data.as_floats)
  *   else:
  *     read_bytes = fpzip_read(fpz_ptr, buf.data.as_doubles)             # <<<<<<<<<<<<<<
@@ -25099,7 +25149,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
   }
   __pyx_L4:;
 
-  /* "fpzip.pyx":232
+  /* "fpzip.pyx":239
  *     read_bytes = fpzip_read(fpz_ptr, buf.data.as_doubles)
  * 
  *   if read_bytes == 0:             # <<<<<<<<<<<<<<
@@ -25111,7 +25161,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
   if (unlikely(__pyx_t_6)) {
 
 
-    /* "fpzip.pyx":233
+    /* "fpzip.pyx":240
  * 
  *   if read_bytes == 0:
  *     raise FpzipReadError("decompression failed: %s" % FPZ_ERROR_STRINGS[fpzip_errno])             # <<<<<<<<<<<<<<
@@ -25119,17 +25169,17 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
  *   fpzip_read_close(fpz_ptr)
 */
     __pyx_t_8 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_FpzipReadError); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 233, __pyx_L1_error)
+    __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_FpzipReadError); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 240, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
-    __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_FPZ_ERROR_STRINGS); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 233, __pyx_L1_error)
+    __Pyx_GetModuleGlobalName(__pyx_t_1, __pyx_mstate_global->__pyx_n_u_FPZ_ERROR_STRINGS); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 240, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
-    __pyx_t_9 = __Pyx_PyLong_From_fpzipError(fpzip_errno); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 233, __pyx_L1_error)
+    __pyx_t_9 = __Pyx_PyLong_From_fpzipError(fpzip_errno); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 240, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_9);
-    __pyx_t_7 = __Pyx_PyObject_GetItem(__pyx_t_1, __pyx_t_9); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 233, __pyx_L1_error)
+    __pyx_t_7 = __Pyx_PyObject_GetItem(__pyx_t_1, __pyx_t_9); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 240, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_7);
     __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
     __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-    __pyx_t_9 = __Pyx_PyUnicode_FormatSafe(__pyx_mstate_global->__pyx_kp_u_decompression_failed_s, __pyx_t_7); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 233, __pyx_L1_error)
+    __pyx_t_9 = __Pyx_PyUnicode_FormatSafe(__pyx_mstate_global->__pyx_kp_u_decompression_failed_s, __pyx_t_7); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 240, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_9);
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     __pyx_t_4 = 1;
@@ -25150,14 +25200,14 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
       __Pyx_XDECREF(__pyx_t_8); __pyx_t_8 = 0;
       __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
       __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 233, __pyx_L1_error)
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 240, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
     }
     __Pyx_Raise(__pyx_t_2, 0, 0, 0);
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __PYX_ERR(0, 233, __pyx_L1_error)
+    __PYX_ERR(0, 240, __pyx_L1_error)
 
-    /* "fpzip.pyx":232
+    /* "fpzip.pyx":239
  *     read_bytes = fpzip_read(fpz_ptr, buf.data.as_doubles)
  * 
  *   if read_bytes == 0:             # <<<<<<<<<<<<<<
@@ -25166,7 +25216,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
 */
   }
 
-  /* "fpzip.pyx":235
+  /* "fpzip.pyx":242
  *     raise FpzipReadError("decompression failed: %s" % FPZ_ERROR_STRINGS[fpzip_errno])
  * 
  *   fpzip_read_close(fpz_ptr)             # <<<<<<<<<<<<<<
@@ -25175,7 +25225,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
 */
   fpzip_read_close(__pyx_v_fpz_ptr);
 
-  /* "fpzip.pyx":237
+  /* "fpzip.pyx":244
  *   fpzip_read_close(fpz_ptr)
  * 
  *   dtype = np.float32 if fptype == b'f' else np.float64             # <<<<<<<<<<<<<<
@@ -25185,17 +25235,17 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
   __pyx_t_6 = (__pyx_v_fptype == 'f');
 
   if (__pyx_t_6) {
-    __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 237, __pyx_L1_error)
+    __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 244, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
-    __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_float32); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 237, __pyx_L1_error)
+    __pyx_t_9 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_float32); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 244, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_9);
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __pyx_t_2 = __pyx_t_9;
     __pyx_t_9 = 0;
   } else {
-    __Pyx_GetModuleGlobalName(__pyx_t_9, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 237, __pyx_L1_error)
+    __Pyx_GetModuleGlobalName(__pyx_t_9, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 244, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_9);
-    __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_9, __pyx_mstate_global->__pyx_n_u_float64); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 237, __pyx_L1_error)
+    __pyx_t_3 = __Pyx_PyObject_GetAttrStr(__pyx_t_9, __pyx_mstate_global->__pyx_n_u_float64); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 244, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
     __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
     __pyx_t_2 = __pyx_t_3;
@@ -25205,18 +25255,18 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
   __pyx_v_dtype = __pyx_t_2;
   __pyx_t_2 = 0;
 
-  /* "fpzip.pyx":239
+  /* "fpzip.pyx":246
  *   dtype = np.float32 if fptype == b'f' else np.float64
  * 
  *   if order == 'C':             # <<<<<<<<<<<<<<
  *     return np.frombuffer(buf, dtype=dtype).reshape( (nf, nz, ny, nx), order='C')
  *   elif order == 'F':
 */
-  __pyx_t_6 = (__Pyx_PyObject_Equals_obj_ch67(__pyx_v_order, __pyx_mstate_global->__pyx_n_u_C, Py_EQ)); if (unlikely((__pyx_t_6 < 0))) __PYX_ERR(0, 239, __pyx_L1_error)
+  __pyx_t_6 = (__Pyx_PyObject_Equals_obj_ch67(__pyx_v_order, __pyx_mstate_global->__pyx_n_u_C, Py_EQ)); if (unlikely((__pyx_t_6 < 0))) __PYX_ERR(0, 246, __pyx_L1_error)
   if (__pyx_t_6) {
 
 
-    /* "fpzip.pyx":240
+    /* "fpzip.pyx":247
  * 
  *   if order == 'C':
  *     return np.frombuffer(buf, dtype=dtype).reshape( (nf, nz, ny, nx), order='C')             # <<<<<<<<<<<<<<
@@ -25224,9 +25274,9 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
  *     return np.frombuffer(buf, dtype=dtype).reshape( (nx, ny, nz, nf), order='F')
 */
     __pyx_t_8 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 240, __pyx_L1_error)
+    __Pyx_GetModuleGlobalName(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 247, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_7);
-    __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_frombuffer); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 240, __pyx_L1_error)
+    __pyx_t_1 = __Pyx_PyObject_GetAttrStr(__pyx_t_7, __pyx_mstate_global->__pyx_n_u_frombuffer); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 247, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
     __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
     #if CYTHON_VECTORCALL
@@ -25247,13 +25297,13 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
       PyObject *__pyx_callargs[3] = {__pyx_t_8, ((PyObject *)__pyx_v_buf), __pyx_v_dtype};
       #if CYTHON_VECTORCALL
       __pyx_t_7 = __pyx_mstate_global->__pyx_tuple[4];
-      if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 240, __pyx_L1_error)
+      if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 247, __pyx_L1_error)
       __Pyx_INCREF(__pyx_t_7);
       #else
       {
         PyObject *__pyx_temp[1] = {__pyx_mstate_global->__pyx_n_u_dtype};
         __pyx_t_7 = __Pyx_MakeKwargDict(__pyx_temp, __pyx_callargs+2, 1);
-        if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 240, __pyx_L1_error)
+        if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 247, __pyx_L1_error)
         __Pyx_GOTREF(__pyx_t_7);
       }
       #endif
@@ -25263,25 +25313,25 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
       #endif
       __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
       __Pyx_DECREF(__pyx_t_1); __pyx_t_1 = 0;
-      if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 240, __pyx_L1_error)
+      if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 247, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_9);
     }
     __pyx_t_3 = __pyx_t_9;
     __Pyx_INCREF(__pyx_t_3);
-    __pyx_t_1 = PyTuple_New(4); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 240, __pyx_L1_error)
+    __pyx_t_1 = PyTuple_New(4); if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 247, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
     __Pyx_INCREF(__pyx_v_nf);
     __Pyx_GIVEREF(__pyx_v_nf);
-    if (__Pyx_PyTuple_SET_ITEM(__pyx_t_1, 0, __pyx_v_nf) != (0)) __PYX_ERR(0, 240, __pyx_L1_error);
+    if (__Pyx_PyTuple_SET_ITEM(__pyx_t_1, 0, __pyx_v_nf) != (0)) __PYX_ERR(0, 247, __pyx_L1_error);
     __Pyx_INCREF(__pyx_v_nz);
     __Pyx_GIVEREF(__pyx_v_nz);
-    if (__Pyx_PyTuple_SET_ITEM(__pyx_t_1, 1, __pyx_v_nz) != (0)) __PYX_ERR(0, 240, __pyx_L1_error);
+    if (__Pyx_PyTuple_SET_ITEM(__pyx_t_1, 1, __pyx_v_nz) != (0)) __PYX_ERR(0, 247, __pyx_L1_error);
     __Pyx_INCREF(__pyx_v_ny);
     __Pyx_GIVEREF(__pyx_v_ny);
-    if (__Pyx_PyTuple_SET_ITEM(__pyx_t_1, 2, __pyx_v_ny) != (0)) __PYX_ERR(0, 240, __pyx_L1_error);
+    if (__Pyx_PyTuple_SET_ITEM(__pyx_t_1, 2, __pyx_v_ny) != (0)) __PYX_ERR(0, 247, __pyx_L1_error);
     __Pyx_INCREF(__pyx_v_nx);
     __Pyx_GIVEREF(__pyx_v_nx);
-    if (__Pyx_PyTuple_SET_ITEM(__pyx_t_1, 3, __pyx_v_nx) != (0)) __PYX_ERR(0, 240, __pyx_L1_error);
+    if (__Pyx_PyTuple_SET_ITEM(__pyx_t_1, 3, __pyx_v_nx) != (0)) __PYX_ERR(0, 247, __pyx_L1_error);
     #if CYTHON_VECTORCALL
     #endif
     __pyx_t_4 = 0;
@@ -25289,13 +25339,13 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
       PyObject *__pyx_callargs[3] = {__pyx_t_3, __pyx_t_1, __pyx_mstate_global->__pyx_n_u_C};
       #if CYTHON_VECTORCALL
       __pyx_t_7 = __pyx_mstate_global->__pyx_tuple[3];
-      if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 240, __pyx_L1_error)
+      if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 247, __pyx_L1_error)
       __Pyx_INCREF(__pyx_t_7);
       #else
       {
         PyObject *__pyx_temp[1] = {__pyx_mstate_global->__pyx_n_u_order};
         __pyx_t_7 = __Pyx_MakeKwargDict(__pyx_temp, __pyx_callargs+2, 1);
-        if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 240, __pyx_L1_error)
+        if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 247, __pyx_L1_error)
         __Pyx_GOTREF(__pyx_t_7);
       }
       #endif
@@ -25306,7 +25356,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
       #endif
       __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
       __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
-      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 240, __pyx_L1_error)
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 247, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
     }
     {
@@ -25320,7 +25370,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
     __pyx_t_2 = 0;
     goto __pyx_L0;
 
-    /* "fpzip.pyx":239
+    /* "fpzip.pyx":246
  *   dtype = np.float32 if fptype == b'f' else np.float64
  * 
  *   if order == 'C':             # <<<<<<<<<<<<<<
@@ -25329,18 +25379,18 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
 */
   }
 
-  /* "fpzip.pyx":241
+  /* "fpzip.pyx":248
  *   if order == 'C':
  *     return np.frombuffer(buf, dtype=dtype).reshape( (nf, nz, ny, nx), order='C')
  *   elif order == 'F':             # <<<<<<<<<<<<<<
  *     return np.frombuffer(buf, dtype=dtype).reshape( (nx, ny, nz, nf), order='F')
  *   else:
 */
-  __pyx_t_6 = (__Pyx_PyObject_Equals_obj_ch70(__pyx_v_order, __pyx_mstate_global->__pyx_n_u_F, Py_EQ)); if (unlikely((__pyx_t_6 < 0))) __PYX_ERR(0, 241, __pyx_L1_error)
+  __pyx_t_6 = (__Pyx_PyObject_Equals_obj_ch70(__pyx_v_order, __pyx_mstate_global->__pyx_n_u_F, Py_EQ)); if (unlikely((__pyx_t_6 < 0))) __PYX_ERR(0, 248, __pyx_L1_error)
   if (likely(__pyx_t_6)) {
 
 
-    /* "fpzip.pyx":242
+    /* "fpzip.pyx":249
  *     return np.frombuffer(buf, dtype=dtype).reshape( (nf, nz, ny, nx), order='C')
  *   elif order == 'F':
  *     return np.frombuffer(buf, dtype=dtype).reshape( (nx, ny, nz, nf), order='F')             # <<<<<<<<<<<<<<
@@ -25348,9 +25398,9 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
  *     raise ValueError(f"Undefined order parameter '{order}'. Options are 'C' or 'F'")
 */
     __pyx_t_1 = NULL;
-    __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 242, __pyx_L1_error)
+    __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 249, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
-    __pyx_t_8 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_frombuffer); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 242, __pyx_L1_error)
+    __pyx_t_8 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_frombuffer); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 249, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_8);
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     #if CYTHON_VECTORCALL
@@ -25371,13 +25421,13 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
       PyObject *__pyx_callargs[3] = {__pyx_t_1, ((PyObject *)__pyx_v_buf), __pyx_v_dtype};
       #if CYTHON_VECTORCALL
       __pyx_t_3 = __pyx_mstate_global->__pyx_tuple[4];
-      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 242, __pyx_L1_error)
+      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 249, __pyx_L1_error)
       __Pyx_INCREF(__pyx_t_3);
       #else
       {
         PyObject *__pyx_temp[1] = {__pyx_mstate_global->__pyx_n_u_dtype};
         __pyx_t_3 = __Pyx_MakeKwargDict(__pyx_temp, __pyx_callargs+2, 1);
-        if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 242, __pyx_L1_error)
+        if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 249, __pyx_L1_error)
         __Pyx_GOTREF(__pyx_t_3);
       }
       #endif
@@ -25387,25 +25437,25 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
       #endif
       __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
       __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-      if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 242, __pyx_L1_error)
+      if (unlikely(!__pyx_t_7)) __PYX_ERR(0, 249, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_7);
     }
     __pyx_t_9 = __pyx_t_7;
     __Pyx_INCREF(__pyx_t_9);
-    __pyx_t_8 = PyTuple_New(4); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 242, __pyx_L1_error)
+    __pyx_t_8 = PyTuple_New(4); if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 249, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_8);
     __Pyx_INCREF(__pyx_v_nx);
     __Pyx_GIVEREF(__pyx_v_nx);
-    if (__Pyx_PyTuple_SET_ITEM(__pyx_t_8, 0, __pyx_v_nx) != (0)) __PYX_ERR(0, 242, __pyx_L1_error);
+    if (__Pyx_PyTuple_SET_ITEM(__pyx_t_8, 0, __pyx_v_nx) != (0)) __PYX_ERR(0, 249, __pyx_L1_error);
     __Pyx_INCREF(__pyx_v_ny);
     __Pyx_GIVEREF(__pyx_v_ny);
-    if (__Pyx_PyTuple_SET_ITEM(__pyx_t_8, 1, __pyx_v_ny) != (0)) __PYX_ERR(0, 242, __pyx_L1_error);
+    if (__Pyx_PyTuple_SET_ITEM(__pyx_t_8, 1, __pyx_v_ny) != (0)) __PYX_ERR(0, 249, __pyx_L1_error);
     __Pyx_INCREF(__pyx_v_nz);
     __Pyx_GIVEREF(__pyx_v_nz);
-    if (__Pyx_PyTuple_SET_ITEM(__pyx_t_8, 2, __pyx_v_nz) != (0)) __PYX_ERR(0, 242, __pyx_L1_error);
+    if (__Pyx_PyTuple_SET_ITEM(__pyx_t_8, 2, __pyx_v_nz) != (0)) __PYX_ERR(0, 249, __pyx_L1_error);
     __Pyx_INCREF(__pyx_v_nf);
     __Pyx_GIVEREF(__pyx_v_nf);
-    if (__Pyx_PyTuple_SET_ITEM(__pyx_t_8, 3, __pyx_v_nf) != (0)) __PYX_ERR(0, 242, __pyx_L1_error);
+    if (__Pyx_PyTuple_SET_ITEM(__pyx_t_8, 3, __pyx_v_nf) != (0)) __PYX_ERR(0, 249, __pyx_L1_error);
     #if CYTHON_VECTORCALL
     #endif
     __pyx_t_4 = 0;
@@ -25413,13 +25463,13 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
       PyObject *__pyx_callargs[3] = {__pyx_t_9, __pyx_t_8, __pyx_mstate_global->__pyx_n_u_F};
       #if CYTHON_VECTORCALL
       __pyx_t_3 = __pyx_mstate_global->__pyx_tuple[3];
-      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 242, __pyx_L1_error)
+      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 249, __pyx_L1_error)
       __Pyx_INCREF(__pyx_t_3);
       #else
       {
         PyObject *__pyx_temp[1] = {__pyx_mstate_global->__pyx_n_u_order};
         __pyx_t_3 = __Pyx_MakeKwargDict(__pyx_temp, __pyx_callargs+2, 1);
-        if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 242, __pyx_L1_error)
+        if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 249, __pyx_L1_error)
         __Pyx_GOTREF(__pyx_t_3);
       }
       #endif
@@ -25430,7 +25480,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
       #endif
       __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
       __Pyx_DECREF(__pyx_t_7); __pyx_t_7 = 0;
-      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 242, __pyx_L1_error)
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 249, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
     }
     {
@@ -25444,7 +25494,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
     __pyx_t_2 = 0;
     goto __pyx_L0;
 
-    /* "fpzip.pyx":241
+    /* "fpzip.pyx":248
  *   if order == 'C':
  *     return np.frombuffer(buf, dtype=dtype).reshape( (nf, nz, ny, nx), order='C')
  *   elif order == 'F':             # <<<<<<<<<<<<<<
@@ -25453,14 +25503,14 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
 */
   }
 
-  /* "fpzip.pyx":244
+  /* "fpzip.pyx":251
  *     return np.frombuffer(buf, dtype=dtype).reshape( (nx, ny, nz, nf), order='F')
  *   else:
  *     raise ValueError(f"Undefined order parameter '{order}'. Options are 'C' or 'F'")             # <<<<<<<<<<<<<<
 */
   /*else*/ {
     __pyx_t_7 = NULL;
-    __pyx_t_3 = __Pyx_PyObject_FormatSimple(__pyx_v_order, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 244, __pyx_L1_error)
+    __pyx_t_3 = __Pyx_PyObject_FormatSimple(__pyx_v_order, __pyx_mstate_global->__pyx_empty_unicode); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 251, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_3);
     __pyx_t_11[0] = __pyx_mstate_global->__pyx_kp_u_Undefined_order_parameter;
     __pyx_t_11[1] = __pyx_t_3;
@@ -25474,7 +25524,7 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
     __pyx_t_13 |= __Pyx_PyUnicode_KIND_04(__pyx_t_11[1]);
     #endif
     __pyx_t_8 = __Pyx_PyUnicode_Join(__pyx_t_11, 3, __pyx_t_12, __pyx_t_13);
-    if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 244, __pyx_L1_error)
+    if (unlikely(!__pyx_t_8)) __PYX_ERR(0, 251, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_8);
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __pyx_t_4 = 1;
@@ -25483,15 +25533,15 @@ static PyObject *__pyx_pf_5fpzip_8decompress(CYTHON_UNUSED PyObject *__pyx_self,
       __pyx_t_2 = __Pyx_PyObject_FastCall((PyObject*)(((PyTypeObject*)PyExc_ValueError)), __pyx_callargs+__pyx_t_4, (2-__pyx_t_4) | (__pyx_t_4*__Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET));
       __Pyx_XDECREF(__pyx_t_7); __pyx_t_7 = 0;
       __Pyx_DECREF(__pyx_t_8); __pyx_t_8 = 0;
-      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 244, __pyx_L1_error)
+      if (unlikely(!__pyx_t_2)) __PYX_ERR(0, 251, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_2);
     }
     __Pyx_Raise(__pyx_t_2, 0, 0, 0);
     __Pyx_DECREF(__pyx_t_2); __pyx_t_2 = 0;
-    __PYX_ERR(0, 244, __pyx_L1_error)
+    __PYX_ERR(0, 251, __pyx_L1_error)
   }
 
-  /* "fpzip.pyx":201
+  /* "fpzip.pyx":208
  *   return bytes(bytes_out)
  * 
  * def decompress(bytes encoded, order='C'):             # <<<<<<<<<<<<<<
@@ -28121,20 +28171,20 @@ __Pyx_RefNannySetupContext("PyInit_fpzip", 0);
   if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_try_compress, __pyx_t_4) < (0)) __PYX_ERR(0, 110, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
-  /* "fpzip.pyx":201
+  /* "fpzip.pyx":208
  *   return bytes(bytes_out)
  * 
  * def decompress(bytes encoded, order='C'):             # <<<<<<<<<<<<<<
  *   """
  *   fpzip.decompress(encoded, order='C')
 */
-  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_5fpzip_9decompress, 0, __pyx_mstate_global->__pyx_n_u_decompress, NULL, __pyx_mstate_global->__pyx_n_u_fpzip, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[4])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 201, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_CyFunction_New(&__pyx_mdef_5fpzip_9decompress, 0, __pyx_mstate_global->__pyx_n_u_decompress, NULL, __pyx_mstate_global->__pyx_n_u_fpzip, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[4])); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 208, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
   PyUnstable_Object_EnableDeferredRefcount(__pyx_t_4);
   #endif
   __Pyx_CyFunction_SetDefaultsTuple(__pyx_t_4, __pyx_mstate_global->__pyx_tuple[6]);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_decompress, __pyx_t_4) < (0)) __PYX_ERR(0, 201, __pyx_L1_error)
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_decompress, __pyx_t_4) < (0)) __PYX_ERR(0, 208, __pyx_L1_error)
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
 
   /* "fpzip.pyx":1
@@ -28258,7 +28308,7 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
  *   for i in range(MAX_ATTEMPTS):
  *     try:
  *       return _try_compress(data, buffer_size, precision=precision, order=order)             # <<<<<<<<<<<<<<
- *     except:
+ *     except FpzipWriteError:
  *       # Only increase the buffer size if the exception was caused by buffer
 */
   {
@@ -28282,7 +28332,7 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
   }
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_tuple[3]);
 
-  /* "fpzip.pyx":240
+  /* "fpzip.pyx":247
  * 
  *   if order == 'C':
  *     return np.frombuffer(buf, dtype=dtype).reshape( (nf, nz, ny, nx), order='C')             # <<<<<<<<<<<<<<
@@ -28291,7 +28341,7 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
 */
   {
     PyObject* __pyx_temp[1] = {__pyx_mstate_global->__pyx_n_u_dtype};
-    __pyx_mstate_global->__pyx_tuple[4] = __Pyx_PyTuple_FromArray(__pyx_temp, 1); if (unlikely(!__pyx_mstate_global->__pyx_tuple[4])) __PYX_ERR(0, 240, __pyx_L1_error)
+    __pyx_mstate_global->__pyx_tuple[4] = __Pyx_PyTuple_FromArray(__pyx_temp, 1); if (unlikely(!__pyx_mstate_global->__pyx_tuple[4])) __PYX_ERR(0, 247, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_mstate_global->__pyx_tuple[4]);
   }
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_tuple[4]);
@@ -28310,7 +28360,7 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
   }
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_tuple[5]);
 
-  /* "fpzip.pyx":201
+  /* "fpzip.pyx":208
  *   return bytes(bytes_out)
  * 
  * def decompress(bytes encoded, order='C'):             # <<<<<<<<<<<<<<
@@ -28319,7 +28369,7 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
 */
   {
     PyObject* __pyx_temp[1] = {((PyObject*)__pyx_mstate_global->__pyx_n_u_C)};
-    __pyx_mstate_global->__pyx_tuple[6] = __Pyx_PyTuple_FromArray(__pyx_temp, 1); if (unlikely(!__pyx_mstate_global->__pyx_tuple[6])) __PYX_ERR(0, 201, __pyx_L1_error)
+    __pyx_mstate_global->__pyx_tuple[6] = __Pyx_PyTuple_FromArray(__pyx_temp, 1); if (unlikely(!__pyx_mstate_global->__pyx_tuple[6])) __PYX_ERR(0, 208, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_mstate_global->__pyx_tuple[6]);
   }
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_tuple[6]);
@@ -28384,30 +28434,30 @@ static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   CYTHON_UNUSED_VAR(__pyx_mstate);
   {
     const struct { const unsigned int length: 8; } str_length_index[] = {{6},{8},{25},{1},{5},{2},{15},{23},{25},{32},{20},{22},{1},{1},{37},{23},{22},{37},{45},{22},{179},{27},{54},{8},{22},{18},{19},{15},{24},{7},{6},{32},{9},{2},{9},{22},{50},{17},{39},{34},{23},{30},{37},{5},{20},{1},{12},{8},{1},{17},{12},{10},{14},{15},{12},{8},{15},{20},{11},{12},{9},{17},{8},{7},{8},{12},{10},{8},{13},{10},{15},{8},{7},{11},{14},{11},{10},{19},{14},{12},{10},{17},{13},{12},{12},{19},{8},{11},{13},{13},{3},{8},{15},{12},{12},{5},{18},{4},{3},{11},{8},{8},{9},{1},{18},{8},{15},{4},{5},{2},{4},{10},{5},{15},{6},{7},{10},{9},{5},{5},{7},{7},{6},{7},{6},{7},{5},{10},{12},{1},{2},{5},{5},{8},{7},{4},{4},{6},{4},{7},{2},{2},{5},{2},{2},{2},{3},{5},{8},{4},{3},{9},{10},{8},{7},{10},{5},{4},{5},{4},{4},{6},{7},{3},{8},{6},{6},{5},{14},{6},{1}};
-    const struct { const unsigned int length: 10; } bytes_length_index[] = {{1},{662},{45},{31},{105},{342}};
+    const struct { const unsigned int length: 10; } bytes_length_index[] = {{1},{686},{45},{31},{108},{342}};
     #ifndef CYTHON_COMPRESS_STRINGS
       #define CYTHON_COMPRESS_STRINGS 90
     #endif
-    #if (CYTHON_COMPRESS_STRINGS) == 1 /* compression: zlib (1932 bytes) */
-static const char cstring[] = "x\332\235UKs\333F\022\026I\275\035{\227\262%;\336G\215$;t\\6\263\244%%\233\362f\213\242HYY[\017\222\222\234\315\356\242\206\300@B\014\016@\014 \223v\245JG\034q\304\021G\034q\344\221G\035y\344\221?A?!=\003R\342\332\211kkYE\314\253\273\347\353\257\037\203\260\215\376\322BF\375\047\"\333\337e\262h\317\2645\2032\204-\2022\305\0142,\224)g\262\271l>\273\376-z\376\2124\014\253}\244\221\267\310P\321s\331\240\266v\342\030\016(P\005)\232\305\315|\270\255\321\321\001\263-M!\312\2300\277\340S\347\377\275w%\371\335\337\213\230R\303F\2301\355\204\"\333@\026\301\312S\203\352m\324\020 \317\000\344P\350\255\245\331\004\235\202\000\261\262\350!+\032\r\323\"\240iP\244bM\047\n\337\335\3026Fv\333$\350\375\317\250\3410\033\325\t\302H\325\rlk\364D\034ew\350\031\3265\0055\014\205<A\244e\002\032\000\227\221c\252T\303\262-L3O\320\t\334;\022f\247\030\254j\024\341\226\306\320\256\001`\354S`\276\330\266O\001\002\354)D\327\352\304\3026\001\374\334c\260jq!\212\366K\373O\327\276Y\023\376[\204\307\211!\346\324e\035\\\047\214\207\241\356h: \024\000Y\026\355\250\250m8\210\022\300\005\274\230 7\256`\237\022\212\030\261\371\004e\004A\230\307\\\002up33$^;#\\\273\214uF\262\207T!\252F\301\240a\001\207`\323\302\r\302!f>q\364\376\347\337L(\254(\022\\L\3448@<v\303\370|\013\221\030\337\0052\010n\310\343\201\034n\031\272\316q\202\361,\256\313\n\221?\212*\267\245h\014\327uB(\377\252\346;\004!j\000\367g\304\022\222\334,sL\023\002G\0248\327\314\254\331n\235\310\032\213U\2248\233\200dU\005\247\014\320\203\214xK\r\210\231\212\035\335F\222d\021\305\221\211$!\305\021\244Q\203>\205\030\236iX\207SY\243\232-I\"[\001\031@\210\035\240N\303lg%\331\260H\266\001\2064lY\270=\204\316\315h\r\216j\\\314\001\344\247\037I\200\327\000\367#g\034\201\237\213a]7d\310-\024\337\240@\242g\177\3454NS\236gq\315\261l\241Z\334\331\331<,\227K\025i\273\262w\\{!\225\013\305\332^\245X\224\212{\273\265\235\355\303\275\303jI\3275\223i\254\\\336\377\247T\252T\366*R\265V\331\331\335\256\226\307\244\312\234\333\222e\031\226\230U \270\327\253c\036X""\261|Ux-\025j\265\322\253\375Z\265J\232\016\2412\341\375&{\335z$i\277\335\202\377\026T\211\264KZv\205\250\222tT\252Tw\366v%\370\r\223\232\360\271H\373\353\311\t\261\341\246\006\337P\270:\037\r\231\017\252C\305\010\022l\244\034\363\313g\r\254Q1\022\033_\231\204&\340\350B\260a\031\022\241\300\032\021\007\024J@\214\034\254$A\200\240,\304\016\344\226$\237\022\371\rs\032\361jx\031\237\362\002\216g\01655\371\r\330.\321\221\334\231\315\003\306m4\035\254\217n\030\245\336\325L\026=el\203\264\370\002\n\376\n\025\033\363\360j~\255g\023&\\\036V\010\247\201\361\3643\034h2D\262\255\2664*5\250\273Q\366\214F).\024\3104\340\252\301\233\26026WE\006b\326\246\262fd\257\214\262:f\004\024c]\211i\357\370J(\017G\265\336\006\\\022\210\313\262\316a@8\240\323\312\244\216\3457#8c\035\200\303\220\r\263-\033\016\265e\233\247\374u\207P8\321\342\303]\213\037?\3103h\351\361W\031\016&\324)\360/\3722\341\311\251\352\370\204\211\007\341Y^\014\033kq;\031\366}\325\344F\241\304%P\025\315D\265\214F\354U\334\336$\341\207\246)\360\224\221\026OE\026\177\336\221!E\374e\341\221\242B\022\036\274\006d\021\1778\250JM\321\014h\213\266\351;\200-:.P\"$M \3024\314\253f\300\273g|\233EN4\006\035\031\\\347\025\016!\037\266\256x\tWC\nX\220\007\304d\266\001\177\313\201G\306\221e\240\212\265\031w\211\323\0019\tW8&pI\240\307\020K<n<\344\002\007\254\034\302Z{\347\211~r\352\274\346\336\365f\375\244\3778\330\014p\177r\336}\354\025z\213\317;\333\335\\w\353\"1H\316\273Y?\341\247\007\311Y7\345\346\334-!\275\334\237\2349?s\253^\242?}\323\255yio\305\373\336\307\203\341\342\241gq\rn\375\216{\344\345zw\036\004[\341d\270\025MG8j\366\047o\270y\367\320[\3666\374%\2779H\246=\220^\364^\373\265\340n\230\n\363\341\177:\271\313\351\211\324\027\301\353\360 <\215\224\316\027\335dw\231oM\237\037\273E\027L\334\352\335Z\rr\301^\264\336\371\254\373\262\267_\351U\252\203\361\335\233\335\177\365\016\252\275jm0t3\345\345\275\003~w\316\335tO=<\030\233&\347\334\264\273\342\276\360\n\334\343\007.vm/\307\025\217\334g.\3602\347\336\363\322\227\237M\244""\346\205\\\031\\l\372@\340\334\377\276\004k\275\251\2730\233\013n\007\205\376\344\242w\340\201\345Y7\301i\377\312O\367\356\257E\233\275\215\355n\363\"q\271\300]\255\271K.\363\226\257dg\316m\367ko\325\253x\315\3764\220\326\237^\360\276\364s\376\013\036\274\301G;C\3437\334u/\341\245?\240\341\266\227\353O\376\316}\357/\373\177\r\266\303\\\370\262\223\350,t\362\235J\247\311\017\340\363{o\316O\373\217\202\225\340\373\260\036%\006\377\217Nr\372\034\367\223\240\310\231\235:\377\301\225\001\344\310\337gQ\276\267^\356\342n\223\007`\021Xo\362\254\234w\037\272g\200Q\320\377\215\267\356\047\256\022\363\325\305q\257v\330;<\022\344r\341/\303\245\260\031\245\242\\\364\217\016\230\271\345\252\\\356a\360C\210{\023\267\275\277\005\211\313\373\023\251\005\2705\371\271\237\276\234\237H\245\275I\257\320\007`$&\246?9\305\263\370\337\340\325F\360\247\360\247\316\215\356\306E\372rvbf\336\375\243W\355\335\313Ew\242J\304:O\273\326E\272?\273\344\311\034\374W\241\025\301jn0;\327\233\370\263\217/\227&R7\342b\341\211\372\240\267\372,\312\365\223K\275\245\047a!<\216\n\"\001\226<\354\265\203T\220\343.\201p\357\363|\264\322[+u\017\2728\256\201\343\240\020T\202\263\260\032\315@\251\000L\005\362\221x_\003\274\274\177\030d\302t\270\022\226\242\273\202\372\365\356\014\244K\362by\000\336\335\013\322\301\243p5\254\204,Z\211\212\221\325\201\240\377\301\317q\"\207U\223\366\356Cv\354\004\325p*<\030|\260\004\261\037!=\256\241]\347\343 \271\000\345\232\343\305\261\342\276\364g|\026<\0167C<V\"\274\246\177\004\357\027}5(\207\217\242\325\250\326\271\323\251u\027\273\352E\241?sSt\213OK\rFa\316G\313Q\356\027\374\001\367W";
-    PyObject *data = __Pyx_DecompressString(cstring, 1932, 1);
+    #if (CYTHON_COMPRESS_STRINGS) == 1 /* compression: zlib (1956 bytes) */
+static const char cstring[] = "x\332\235UKs\333F\022\026I\275e{\227\262%;\316\356\326H\262\212\266\313f\226\264\244<\312\311\026E\221\262\262\266\036$%9\233\354\242\206\300@B\014\002 \006\220I\273R\245#\2168\342\210#\2168\362\310\243\2168\362\310\237\240\237\220\236\001)q\355\304\225\n\253\210yu\367|\375\365c\020\266\320?[H\257\377LD\353\273L\026\355\031\226\242k\024a\223\240L1\203t\023e\312\231l.\233\317\256\177\203\236\277\"\r\335l\037)\344-\322e\364\\\3245K9\261u\033\0244\tI\212\311\314|\270\255h\303\003j\231\212D\244\021av\301\247\316\377\177\357J\362\273\177\025\261\246\351\026\302\224*\047\032\262td\022,=\3255\265\215\032\034\344\031\200\034\010\2755\025\213\240S\020 f\026\255\322\242\3360L\002\232\272\206d\254\250Db\273[\330\302\310j\033\004\275\377\0055lj\241:A\030\311\252\216-E;\341G\331\035\355\014\253\212\204\032\272D\236 \3222\000\r\200\313\2101U\262nZ&\3262O\320\t\334;\024\246\247\030\254*\032\302-\205\242]\035\300X\247\300|\261m\235\002\004\330\223\210\252\324\211\211-\002\370\231\307`\325dB\032\332/\355?]\373j\215\373o\022\026\047\212\250]\027Up\235P\026\206\272\255\250\200\220\003\244Y\264#\243\266n#\215\000.\340\305\000\271Q\005\353\224h\210\022\213MP\206\023\204Y\314\005P\00773\003\342\2253\302\264\313X\245${\250IDV40\250\233\300!\3304q\2030\210\231O\034\275\377\345w\023\nK\222\000\027\0231\016\020\213\335 >\337@$Fw\201\014\202\033\342h \007[\272\2522\234`<\213\353\242D\304\217\242\312lI\n\305u\225\020\215}e\343\035\202\0205\200\3733brIf\226\332\206\001\201#\022\234+F\326h\267ND\205\306*R\234M@\262,\203S:\350AF\274\325t\210\231\214m\325B\202`\022\311\026\211  \311\346\244i\272\366\024bx\246`\025NEES,A\340\331\n\310\000B\354\200f7\214vV\020u\223d\033`H\301\246\211\333\003\350\314\214\322`\250F\305l@~\372\221\004x\rp?r\306\346\370\231\030VU]\204\334B\361\r\022$z\3667N\3434ey\026\327\034\315\026\252\305\235\235\315\303r\271T\021\266+{\307\265\027B\271P\254\355U\212E\241\270\267[\333\331>\334;\254\226TU1\250B\313\345\375\377\010\245Je\257\"Tk\225\235\335\355jyD\252\314\270-\231\246n""\362Y\005\202{\275:f\201\345\313W\205\327B\241V+\275\332\257U\253\244i\023M$\254\337d\257[\217 \354\267[\360\337\202*\021vI\313\252\020Y\020\216J\225\352\316\336\256\000\277AR\0236\347i\177=9!\026\334\324`\033\022Sg\243.\262A\2665>\202\004\035*\307\374\262Y\003+\032\037\211\205\257LB\023\260U.\3300u\201h\300\032\341\007\032\224\000\037\031XA\200\000AY\360\035\310-A<%\342\033j7\342\325\34026e\005\034\317l\315P\3047`\273\244\r\345\316,\0260f\243icux\3030\365\256f\"\357)#\033\244\305\026P\360W\250\350\210\207W\363k=\213P\356\362\240B\030\r\224\245\237nC\223!\202e\266\205a\251A\335\r\263g8\nq\241@\246\001W\r\326\204\245\221\271\3143\020\323\266&*z\366\312(\255cJ@1\326\025\250\362\216\255\270\362`\224\353m\300%\200\270(\252\014\006\204\003:\255H\352X|3\2043\322\001\030\014Q7\332\242nk\226h\261\224\277\356\020\022#\232\177\230k\361\343\007y\006-=\376J\203\301\200:\005\376y_&,9e\025\237P\376 <\313\363ac-n\047\203\276/\033\314(\224\270\000\252\274\231\310\246\336\210\275\212\333\233\300\375P\024\t\2362\322b\251H\343\317;2\240\210\275,,R\032\227\204\007\257\001Y\304\036\016M\326\014\336\014\264\226\326\326\336\001l\336q\201\022.i\000\021\206n\\5\003\326=\343\333Lr\242P\350\310\340:\253p\010\371\240u\305K\270\032R\300\204< \006\265t\370\2336<2\266(\002U\264M\231K\214\016\310I\270\3026\200K\002=\206\230\374qc!\3478`e\023\332\332;O\364\222\023\3475\347\256;\355%\275\307\376\246\217{\343\263\316c\267\020-<\357lws\335\255\213D?9\353d\275\204\227\356\047\247\235\224\223s\266\270\364Ro|\352\374\314\251\272\211\336\344M\247\346\246\335e\367{\017\367\007\213U\327d\032\314\372\035\347\310\315Ew\036\370[\301x\260\025N\2068l\366\306\347\234\274s\350.\271\033\336\242\327\354\047\323.H/\270\257\275\232\1777H\005\371\340\177\235\334\345\255\261\324}o\301;\361\253\301l\270\324K\256\372\257\203\203\336\370M\347\047o\336\3736H\006\217\302|X\355\244@tz,5y~\354\024\0350}+\272\265\342\347\374\275p\275s\243\3732\332\257D\225j\177t\367f\367\247\350\240\032Uk\375\201\373)7\357\0360L9g\3239uq\177d""\232\234q\322\316\262\363\302-0&\0368\330\261\334\034S<r\2369\300\327\214s\317M_\336\030K\315r\2712\270\336\364\200\330\231?\276\004k\321\304]\230\315\370\267\375Bo|\301=p\301\362\264\223`\341\370\302KG\367\327\302\315hc\273\333\274H\\\3163Wk\316\242C\335\245+\331\251s\313\371\322]q+n\2637\td\366&\347\335G^\316{\301\202\332\377hg`|\316Yw\023n\372\003\032n\273\271\336\370_\234\367\336\222\367\265\277\035\344\202\227\235Dg\276\223\357T:Mv\000\237\277\2723^\332{\350/\373\337\007\3650\321\3773:\311\311s\334K\202\"cv\342\374\007G\004\220C\177\237\205\371h\275\334\305\335&\013\300\002\260\336d\331:\353\254:g\200\221\323\377\225\273\356%\256\022\366\325\305qT;\214\016\2178\271L\370Q\260\0304\303T\230\013\377\335\0013\267\034\231\311\255\372?\0048\032\273\355~\353\047.\357\217\245\346\341\326\344g^\372rv,\225v\307\335B\017\200\221\230\230\336\370\004\313\356\377\202W\033\376\337\203\237;s\335\215\213to\356\306\345\344\330\324\254\3637\267\032\335\313\205w\302JH;O\273&\034M/\272\"\303\377E`\206\260\232\351O\317Dc\377\360\360\345\342Xj.\256#\320M=\210V\236\205\271^r1Z|\022\024\202\343\260\300s`\321\305n\333O\3719\346\025\010G\237\345\303\345h\255\324=\350\342\270<\216\375\202_\361\317\202j8\005U\004H%HI\342~\t\010\363\336\241\237\t\322\301rP\n\357r\366\327\273S\2201\311\213\245>8x\317O\373\017\203\225\240\022\320p9,\206f\007\342\376\271\227c\\\016\n\047\355\336\207\004\331\201r\233\010\016\372\037,A\354G\310\220kh\327)\331O\316C%\347X},;/\275)\217\372\217\203\315\000\217T\t+\367\037\301\373\005O\366\313\301\303p%\254u\356tj\335\205\256|Q\350M\335\344\215\344\323R\375a\244\363\341R\230\373\025\301\270\001\035";
+    PyObject *data = __Pyx_DecompressString(cstring, 1956, 1);
     #define __Pyx_DecompressString_LZSS_UNUSED
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #elif (CYTHON_COMPRESS_STRINGS) > 0 && (CYTHON_COMPRESS_STRINGS) <= 90 /* compression: lzss (2505 bytes) */
-static const char cstring[] = "\377 at 0x o\377bject>\047.\377 Options\377 are \047C\047\377 or \047F\047.\3771.2.5: <\377MemoryVi\377ew of <c\377ontiguou~.\000nd dirC\001\366\007\rin\021\005stri\037ded a$\006]\001\004\031\363><(\tA\006>?Ca\377nnot ass\377ign to r\377ead-only\313 m\240\002v\242\000\036\004wr\337ite h\036\000er\377. %sComp\373re7\000on fa\357iled\022\001Dat\377a type {\377} must b\377e a floa\357ting\026\002.In\377valid mo\177de, exp\265 \366\316\000\047c\245#fort\177ran\047, g\232\000\356%\005shaS\000in \177axis No\212\000{th\367 Cyth\200\000\376\021\000deliber\347ate\275\000\242!cte\373r \"\000n PEPo-484\257\"re\244A\177s subcl\370\000{es\203Abuil\237\000\376\267\002s. If y\237ou ne\346 \225 p\374\240 %\tthen s\303et[\000\340@\301\"\335\000on\351_\370\000\344\000\047\277Dive\376\322!False.U\277ndefin\267@o\373rd\226\000param\265e\237\001\047\000\030{}\270va7dd_\274@ec\300C\270A\342\231D:\235@\n\t\260`eam\370!\004\303C\014\004ollec\376\251\204\002.abcdec\374\305NH\001disabl\367een\002\001fpz \376\240@mat ver\363si\375@\301asupp\366\266@ed\035\000ip.p\277yxgcis-\003d\276\310c buff\220@o\2745\000\217`wno \220 a\377ult __re\377duce__ d\375u\260\"non-tr\337ivial\033\000cionit_\353\001 a\355`\374\200\000\316\003numpy.\177_core.mF\000?iarray\212\204\004\316\204\001Sim\222\001\033\tu\267\000h\021\016\047pre\254\000\274\016u\356\002\227\205\001_alloc\331` \\\003\037data.\013\020\241\204\003\230\206\001\376\242\206\003s.ASCII\377BUFFER_G\377ROWTH_FA\377CTORCC_C\377ONTIGUOU\377SEllipsi\377sFFPZ_ER\377ROR_STRI\357NGSF\033\010Fpz\177ipError\005\002/Read\004\007W\236\206\001\030\002\377MAX_ATTE\377MPTSSequ\257ence\354\207\001.\361\207\007_\357_Pyx\001\000Dic\377t_NextRe\377f__VERSI?ON____\316\204\004\217@\343__\243\205\002\021\001\003\003get/item\"\001d;\001,\000wdoc1\001fun\003\002\036\037\000stat8\002\374#O\001\357main\003\002eta\276J\006modula\002m\377ro_entri\273es}\001namx\002n\373ew\214\001prepa\371r\212\002\331`_chec\007ksu\202\000\n\001f\004\025\001\371\207\001\373__\037\001unpicmkY""\000En \005vt\304\204\001\036\333\001qualZ\005\363e\374f\261c\317\207\002\202!\217\204\004ex\217!swet_\216\005set\331\006<\003\006.\007test\302!\233\205\004\366\316 is\242\204\001outi\177ne_try_\343\205\005\247abc\324e\334e_\243\205\003a\277rr_mem\201\212\001d\372\001\010f\337\204\002async\277io.corO\003s\177basebuf\337\205\003\317_siz\n\0018\002bu]f\306\212\001fby\225\000_\201\000\347ccl\203\001\214@tra?ceback\362\206\005\367\206\010\376\203\001copycouOntct\357\204\001\230\207\007d\342\212\001\342\000\002_\330\000\367\214\003\345`ode\372\000\003d\000\004ptren\353um\223\212\002e\266\204\001fla\333gs\214\213\00232\223\213\00264\354\311\207\003\361\212\004fp\274\213\001fpzy_8\000\310\207\002from\265\207\003\372\371\213\003_\303\002iidin\027dex\207\204\001s\000\002\357\000\250$\364\326\213\001\274an\355\002ndim\274\303`\265\213\001nfnp\257\207\002n\377xnynzobj\350\210\212\002\224@\227\"p\206 pop\370\204\207\006\214\215\001h\003regisut\276\000e\204\214\002set\264\210\004\274\t\003\352 star\221`e\357psto\001\000ruc\377tsuccess\367sys\217\215\001code\373un_\001updat?eupper\205\215\002\246\205\001\376\220\213\002valuesx\377O\200\001\330\002\005\200T\377\210\027\220\010\230\002\230*\377\240B\240a\330\004\n\210\377*\220A\320\025<\270G\377\3001\300D\310\001\340\002\377\n\210.\230\001\230\021\340\377\002\010\210\003\2101\210D\376)\002!\330\004\007\200v\210\377S\220\001\330\006\r\210T\377\220\021\220\"\220J\230a\235\340\006\004%\220r.\001Z\001\024\377\210V\2201\320\024$\240\377D\250\004\250D\260\006\260\377a\260q\330\004\013\2102\377\210U\220!\2206\230\026\277\230q\340\002\021\220]\000\025\377\220X\230T\240\027\250\003\377\2502\250^\2701\360\006\377\000\003&\240X\250Q\250\377h\260d\270&\300\002\300\375!\017\001\006\200W\210C\210\376@\000\016\320\016#\2401\240\377O\2605\270\014\300L\320\177PR\320RS\340\004\013\010\377\r\300\\\320QS\320S\373T\340\340\004\003\2202\220Q\376x\0011\210B\210h\220a\371\340\204\000\003\005\002\t\210\021\210\337\"\210H\220A\356\001$\210\337a\210t\22015""\001V\210\3733\210\225 \t\210\030\220\021\337\360\014\000\003\n#\002F\220/%\220q\230\276 \t\000\014\003\030\356\204\000\320\005\0274\000\t\240\023\377\240A\330\004\025\220Q\220\356\357 \010\210\001\363!/\230\021\377\320\0324\260B\3206G\377\300q\310\001\360\022\000\003}\006\232@\026\210s\220!#\006\377\007\200t\2107\220#\220\337R\220q\330\006\262 \330\006\177\022\220)\2301\230H\271A\355\340\001\016\330\004X\002\013\2105\343\220\001\336!\350C\200$\023\2201\377\330\004\017\210{\230!\230\3779\240G\2501\250L\270\377\001\270\022\2702\270R\270\372\236@\017\337!\020\220\t\230\021\377\230(\240\"\240J\250b\357\260\001\340\004\0010\002\006\200\347a\330\002j\000\326!\005\200Y\357\210c\220\021\347\0063\2602\277\3205F\300a\300\201`\t\353\210\025\363 q\222\204\001\n\210%\373\210v\250@\002\005\200V\210\3378\2205\230\001\220\204\006M\310\377W\320TU\320UV\330\374\256A\277\204\001)\250\026\250q\260\277\003\2601\260K\270\310`\016\373\210f\275\204\001%\240Y\250a\377\320\000\023\220=\240\001\360\357\032\000\003\022s\000\002\031\230\377\021\360\n\000\003\021\220\004\327\220A\330\226\000e\223#\330\004\365\005\302\204\001]\207 6\240\035\250\377j\270\013\3006\310\021\360\377\010\000\007\n\210\034\220S\377\320\0301\260\024\260R\260\377s\270-\300r\310\021\330\357\010\026\220c\251A/\250r\375\260\013\000\t\340\010\t\320\000\377\036\230a\360\026\000\003\013\374\247\205\003\270\204\001$\320#3\2601\377\330\002\026\320\026,\250A\357\250W\260A\374B\026\220a\237\220y\240\003\240\372 \325\205\002\320\377\0312\260\"\3204E\300\337Q\300a\340\002\200\205\001W\240\377A\240R\240v\250S\260\367\007\260q\243\001d\210$\210\367e\2207\246@2\230U\240\377\047\250\021\250\"\250E\260\335\027\252B5\300\007\254`\002\310\373!\340\333\000\030\240\021\240(\377\250#\250R\250s\260\"\377\260C\260r\270\021\340\002\353\033\230\202\000\005\256\205\005\021\220\032\376\255`I\240S\250\005\250Q\373\340\004\001\013\002\005\200[\220\363\003\220\221\007\206\204\007\340\002\022\220\375!\216\205\001\n\210\"\210L\230\377\007\230s\240*\250B""\250\371a\230\205\010\320\206\001[\230\001\230\025\377\230f\240F\250(\260#\377\260T\270\024\270T\300\025\177\300f\310A\330\007\r\251\207\002\365\004\t\032\340\370\207\0052\260!\260\0011";
-    PyObject *data = __Pyx_DecompressString_LZSS(cstring, 2505, 3316);
+    #elif (CYTHON_COMPRESS_STRINGS) > 0 && (CYTHON_COMPRESS_STRINGS) <= 90 /* compression: lzss (2534 bytes) */
+static const char cstring[] = "\377 at 0x o\377bject>\047.\377 Options\377 are \047C\047\377 or \047F\047.\3771.2.5: <\377MemoryVi\377ew of <c\377ontiguou~.\000nd dirC\001\366\007\rin\021\005stri\037ded a$\006]\001\004\031\363><(\tA\006>?Ca\377nnot ass\377ign to r\377ead-only\313 m\240\002v\242\000\036\004wr\337ite h\036\000er\377. %sComp\373re7\000on fa\357iled\022\001Dat\377a type {\377} must b\377e a floa\357ting\026\002.In\377valid mo\177de, exp\265 \366\316\000\047c\245#fort\177ran\047, g\232\000\356%\005shaS\000in \177axis No\212\000{th\367 Cyth\200\000\376\021\000deliber\347ate\275\000\242!cte\373r \"\000n PEPo-484\257\"re\244A\177s subcl\370\000{es\203Abuil\237\000\376\267\002s. If y\237ou ne\346 \225 p\374\240 %\tthen s\303et[\000\340@\301\"\335\000on\351_\370\000\344\000\047\277Dive\376\322!False.U\277ndefin\267@o\373rd\226\000param\265e\237\001\047\000\030{}\270va7dd_\274@ec\300C\270A\342\231D:\235@\n\t\260`eam\370!\004\303C\014\004ollec\376\251\204\002.abcdec\374\305NH\001disabl\367een\002\001fpz \376\240@mat ver\363si\375@\301asupp\366\266@ed\035\000ip.p\277yxgcis-\003d\276\310c buff\220@o\2745\000\217`wno \220 a\377ult __re\377duce__ d\375u\260\"non-tr\337ivial\033\000cionit_\353\001 a\355`\374\200\000\316\003numpy.\177_core.mF\000?iarray\212\204\004\316\204\001Sim\222\001\033\tu\267\000h\021\016\047pre\254\000\274\016u\356\002\227\205\001_alloc\331` \\\003\037data.\013\020\241\204\003\230\206\001\376\242\206\003s.ASCII\377BUFFER_G\377ROWTH_FA\377CTORCC_C\377ONTIGUOU\377SEllipsi\377sFFPZ_ER\377ROR_STRI\357NGSF\033\010Fpz\177ipError\005\002/Read\004\007W\236\206\001\030\002\377MAX_ATTE\377MPTSSequ\257ence\354\207\001.\361\207\007_\357_Pyx\001\000Dic\377t_NextRe\377f__VERSI?ON____\316\204\004\217@\343__\243\205\002\021\001\003\003get/item\"\001d;\001,\000wdoc1\001fun\003\002\036\037\000stat8\002\374#O\001\357main\003\002eta\276J\006modula\002m\377ro_entri\273es}\001namx\002n\373ew\214\001prepa\371r\212\002\331`_chec\007ksu\202\000\n\001f\004\025\001\371\207\001\373__\037\001unpicmkY""\000En \005vt\304\204\001\036\333\001qualZ\005\363e\374f\261c\317\207\002\202!\217\204\004ex\217!swet_\216\005set\331\006<\003\006.\007test\302!\233\205\004\366\316 is\242\204\001outi\177ne_try_\343\205\005\247abc\324e\334e_\243\205\003a\277rr_mem\201\212\001d\372\001\010f\337\204\002async\277io.corO\003s\177basebuf\337\205\003\317_siz\n\0018\002bu]f\306\212\001fby\225\000_\201\000\347ccl\203\001\214@tra?ceback\362\206\005\367\206\010\376\203\001copycouOntct\357\204\001\230\207\007d\342\212\001\342\000\002_\330\000\367\214\003\345`ode\372\000\003d\000\004ptren\353um\223\212\002e\266\204\001fla\333gs\214\213\00232\223\213\00264\354\311\207\003\361\212\004fp\274\213\001fpzy_8\000\310\207\002from\265\207\003\372\371\213\003_\303\002iidin\027dex\207\204\001s\000\002\357\000\250$\364\326\213\001\274an\355\002ndim\274\303`\265\213\001nfnp\257\207\002n\377xnynzobj\350\210\212\002\224@\227\"p\206 pop\370\204\207\006\214\215\001h\003regisut\276\000e\204\214\002set\264\210\004\274\t\003\352 star\221`e\357psto\001\000ruc\377tsuccess\367sys\217\215\001code\373un_\001updat?eupper\205\215\002\246\205\001\376\220\213\002valuesx\377O\200\001\330\002\005\200T\377\210\027\220\010\230\002\230*\377\240B\240a\330\004\n\210\377*\220A\320\025<\270G\377\3001\300D\310\001\340\002\377\n\210.\230\001\230\021\340\377\002\010\210\003\2101\210D\376)\002!\330\004\007\200v\210\377S\220\001\330\006\r\210T\377\220\021\220\"\220J\230a\235\340\006\004%\220r.\001Z\001\024\377\210V\2201\320\024$\240\377D\250\004\250D\260\006\260\377a\260q\330\004\013\2102\377\210U\220!\2206\230\026\277\230q\340\002\021\220]\000\025\377\220X\230T\240\027\250\003\377\2502\250^\2701\360\016\377\000\003\032\230\025\230g\240\377S\250\n\260!\330\002%\377\240X\250Q\330\004\r\210\377\\\230\022\230=\250\002\250\177)\2602\260S\270\003(\000\377\010\000\003\006\200W\210C\375\210X\000\016\320\016#\2401\377\240O\2605\270\014\300L\377\320PR\320RS\340\004\376\013\010\r\300\\\320QS\320\367ST\340\370\004\003\2202\220\372V\000\013\333""\000B\210h\220a\373\340\004\001\007\002\t\210\021\210\337\"\210H\220A\206!$\210\337a\210t\22015\001V\210\3733\210\255 \t\210\030\220\021\337\360\014\000\003\n#\002F\220/%\220q\230\326 \t\000\014\003\030\356\204\000\320\005\0274\000\t\240\023\377\240A\330\004\025\220Q\220\356\207@\010\210\001\213A/\230\021\377\320\0324\260B\3206G\277\300q\310\001\360\022\347\001T\277\210\026\210s\220!#\006\007\377\200t\2107\220#\220R\357\220q\330\006\312 \330\006\022\277\220)\2301\230H\321A\340\366\001\016\330\004X\002\013\2105\220\361\001\366!\200c\200$\023\2201\330\377\004\017\210{\230!\2309\377\240G\2501\250L\270\001\177\270\022\2702\270R\270\266@\375\017\337!\020\220\t\230\021\230\377(\240\"\240J\250b\260\367\001\340\004\0010\002\006\200a\363\330\002j\000\326!\005\200Y\210\367c\220\021\347\0063\2602\320\3375F\300a\300\231`\t\210\365\025\363 q\252\204\001\n\210%\210\375v\250@\002\005\200V\2108\357\2205\230\001\250\204\006M\310W\177\320TU\320UV\330\256A\376\327\204\001)\250\026\250q\260\003\337\2601\260K\270\340`\016\210\375f\325\204\001%\240Y\250a\320\377\000\023\220=\240\001\360\032\367\000\003\022s\000\002\031\230\021\377\360\n\000\003\021\220\004\220\353A\330\226\000e\223#\330\004\005\372\332\204\001]\207 6\240\035\250j\377\270\013\3006\310\021\330\013\377\014\360\006\000\007\n\210\034\377\220S\320\0301\260\024\260\177R\260s\270-\300r\030\000\357\010\026\220c\254A/\250r\377\260\021\330\010\t\340\010\t\377\320\000\036\230a\360\026\000\363\003\013\302\205\0039\000\003$\320#\3773\2601\330\002\026\320\026\177,\250A\250W\260A\377B\377\026\220a\220y\240\003\240\374\375 \360\205\002\320\0312\260\"\320\3774E\300Q\300a\340\002\376\233\205\001W\240A\240R\240v\277\250S\260\007\260q\246\001d\277\210$\210e\2207\251@2\377\230U\240\047\250\021\250\"\357\250E\260\027\255B5\300\007\336\257`\002\310!\340\336\000\030\240\377\021\240(\250#\250R\250\377s\260\"\260C\260r\270_\021\340\002\033\230\202\000\005\261\205\005\367\021\220\032\260`I\240S\250\337\005\250Q\340\004\001\013\002\005\237\200[\220""\003\220\221\007\211\204\007\340\357\002\022\220!\221\205\001\n\210\"\377\210L\230\007\230s\240*\317\250B\250a\233\205\010\353\206\001[\230\377\001\230\025\230f\240F\250\377(\260#\260T\270\024\270\377T\300\025\300f\310A\330\253\007\r\304\207\002\004\t\032\340\223\210\0052\017\260!\2601";
+    PyObject *data = __Pyx_DecompressString_LZSS(cstring, 2534, 3343);
     #define __Pyx_DecompressString_UNUSED
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #else /* compression: none (3316 bytes) */
-static const char bytes[] = " at 0x object>\047. Options are \047C\047 or \047F\047.1.2.5: <MemoryView of <contiguous and direct><contiguous and indirect><strided and direct or indirect><strided and direct><strided and indirect>>?Cannot assign to read-only memoryviewCannot write header. %sCompression failed. %sData type {} must be a floating type.Invalid mode, expected \047c\047 or \047fortran\047, got Invalid shape in axis Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the \047annotation_typing\047 directive to False.Undefined order parameter \047Undefined order parameter \047{}\047. Options are \047C\047 or \047F\047add_notecannot read header: %scannot read streamcannot write streamcollections.abcdecompression failed: %sdisableenablefpz format version not supportedfpzip.pyxgcisenabledmemory buffer overflowno default __reduce__ due to non-trivial __cinit__not an fpz streamnumpy._core.multiarray failed to importnumpy._core.umath failed to importprecision not supportedunable to allocate array data.unable to allocate shape and strides.ASCIIBUFFER_GROWTH_FACTORCC_CONTIGUOUSEllipsisFFPZ_ERROR_STRINGSF_CONTIGUOUSFpzipErrorFpzipReadErrorFpzipWriteErrorMAX_ATTEMPTSSequenceView.MemoryView__Pyx_PyDict_NextRef__VERSION____annotate____class____class_getitem____dict____doc____func____getstate____import____main____metaclass____module____mro_entries____name____new____prepare____pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable____qualname____reduce____reduce_cython____reduce_ex____set_name____setstate____setstate_cython____test____version___is_coroutine_try_compressabcallocateallocate_bufferarr_memviewdarr_memviewfarrayasyncio.coroutinesbasebufbuffer_sizebufviewdbufviewfbytes_outccline_in_tracebackcompresscompression_bufcopycountctdatadecompressdtypedtype_is_objectencodeencodedencodedptrenumerateerrorflagsfloat32float64formatfortranfptypefpz_ptrfpzipfrombufferheader_bytesiidindexitemsitemsizememviewmodenam""enbytesndimnewaxisnfnpnumpynxnynzobjorderoutbytespackpopprecisionread_bytesregisterreshapesetdefaultshapesizestartstepstopstructsuccesssystypecodeunpackupdateuppervalidate_ordervaluesxO\200\001\330\002\005\200T\210\027\220\010\230\002\230*\240B\240a\330\004\n\210*\220A\320\025<\270G\3001\300D\310\001\340\002\n\210.\230\001\230\021\340\002\010\210\003\2101\210D\220\010\230\002\230!\330\004\007\200v\210S\220\001\330\006\r\210T\220\021\220\"\220J\230a\340\006\r\210T\220\021\220%\220r\230\021\340\002\005\200T\210\024\210V\2201\320\024$\240D\250\004\250D\260\006\260a\260q\330\004\013\2102\210U\220!\2206\230\026\230q\340\002\021\220\021\340\002\025\220X\230T\240\027\250\003\2502\250^\2701\360\006\000\003&\240X\250Q\250h\260d\270&\300\002\300!\360\006\000\003\006\200W\210C\210q\330\004\016\320\016#\2401\240O\2605\270\014\300L\320PR\320RS\340\004\016\320\016#\2401\240O\2605\270\r\300\\\320QS\320ST\340\002\005\200T\210\027\220\003\2202\220Q\330\004\013\2101\210B\210h\220a\340\004\013\2101\210B\210h\220a\340\002\t\210\021\210\"\210H\220A\340\002\n\210$\210a\210t\2201\340\002\005\200V\2103\210a\330\004\t\210\030\220\021\360\014\000\003\n\210\021\210\"\210F\220%\220q\230\001\330\002\t\210\021\210\"\210F\220%\220q\230\001\330\002\t\210\021\210\"\210F\220%\220q\230\001\330\002\t\210\021\210\"\210F\220%\220q\230\001\340\002\005\320\005\027\220q\230\t\240\023\240A\330\004\025\220Q\220a\330\004\010\210\001\330\004\n\210/\230\021\320\0324\260B\3206G\300q\310\001\360\022\000\003\006\200T\210\026\210s\220!\330\004\025\220Q\220a\330\004\007\200t\2107\220#\220R\220q\330\006\021\220\021\330\006\022\220)\2301\230H\240B\240a\340\006\021\220\021\330\006\022\220)\2301\230H\240B\240a\330\004\010\210\001\330\004\013\2105\220\001\220\021\340\002\005\200T\210\027\220\003\2202\220Q\330\004\023\2201\330\004\017\210{\230!\2309\240G\2501\250L\270\001\270\022\2702\270R\270q\330\004\017\210q\330\004\020\220\t\230\021\230(\240\"\240J\250b\260\001\340\004\023\2201\330\004\017\210{\230!\2309\240G\2501""\250L\270\001\270\022\2702\270R\270q\330\004\017\210q\330\004\020\220\t\230\021\230(\240\"\240J\250b\260\001\340\002\006\200a\330\002\023\2201\220A\340\002\005\200Y\210c\220\021\330\004\n\210/\230\021\320\0323\2602\3205F\300a\300q\340\002\t\210\025\210a\210q\200\001\330\002\n\210%\210v\220Q\330\002\005\200V\2108\2205\230\001\330\004\n\210*\220A\320\025M\310W\320TU\320UV\330\002\t\210\021\200\001\330\002)\250\026\250q\260\003\2601\260K\270q\340\002\016\210f\220A\320\025%\240Y\250a\320\000\023\220=\240\001\360\032\000\003\022\220\021\330\002\031\230\021\360\n\000\003\021\220\004\220A\330\002\006\200e\2105\220\001\220\021\330\004\005\330\006\r\210]\230!\2306\240\035\250j\270\013\3006\310\021\360\010\000\007\n\210\034\220S\320\0301\260\024\260R\260s\270-\300r\310\021\330\010\026\220c\230\021\320\032/\250r\260\021\330\010\t\340\010\t\320\000\036\230a\360\026\000\003\013\210.\230\001\230\021\360\006\000\003$\320#3\2601\330\002\026\320\026,\250A\250W\260A\340\002\005\320\005\026\220a\220y\240\003\2401\330\004\n\210.\230\001\320\0312\260\"\3204E\300Q\300a\340\002\025\220X\230W\240A\240R\240v\250S\260\007\260q\330\002\006\200d\210$\210e\2207\230!\2302\230U\240\047\250\021\250\"\250E\260\027\270\001\270\022\2705\300\007\300q\310\002\310!\340\002\031\230\030\240\021\240(\250#\250R\250s\260\"\260C\260r\270\021\340\002\033\2301\330\002\005\200W\210C\210q\330\004\021\220\032\2301\230I\240S\250\005\250Q\340\004\021\220\032\2301\230I\240S\250\005\250Q\340\002\005\200[\220\003\2201\330\004\n\210.\230\001\320\0314\260B\3206G\300q\310\001\340\002\022\220!\2201\340\002\n\210\"\210L\230\007\230s\240*\250B\250a\340\002\005\200V\2103\210a\330\004\013\2102\210[\230\001\230\025\230f\240F\250(\260#\260T\270\024\270T\300\025\300f\310A\330\007\r\210S\220\001\330\004\013\2102\210[\230\001\230\025\230f\240F\250(\260#\260T\270\024\270T\300\025\300f\310A\340\004\n\210*\220A\320\0252\260!\2601";
+    #else /* compression: none (3343 bytes) */
+static const char bytes[] = " at 0x object>\047. Options are \047C\047 or \047F\047.1.2.5: <MemoryView of <contiguous and direct><contiguous and indirect><strided and direct or indirect><strided and direct><strided and indirect>>?Cannot assign to read-only memoryviewCannot write header. %sCompression failed. %sData type {} must be a floating type.Invalid mode, expected \047c\047 or \047fortran\047, got Invalid shape in axis Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the \047annotation_typing\047 directive to False.Undefined order parameter \047Undefined order parameter \047{}\047. Options are \047C\047 or \047F\047add_notecannot read header: %scannot read streamcannot write streamcollections.abcdecompression failed: %sdisableenablefpz format version not supportedfpzip.pyxgcisenabledmemory buffer overflowno default __reduce__ due to non-trivial __cinit__not an fpz streamnumpy._core.multiarray failed to importnumpy._core.umath failed to importprecision not supportedunable to allocate array data.unable to allocate shape and strides.ASCIIBUFFER_GROWTH_FACTORCC_CONTIGUOUSEllipsisFFPZ_ERROR_STRINGSF_CONTIGUOUSFpzipErrorFpzipReadErrorFpzipWriteErrorMAX_ATTEMPTSSequenceView.MemoryView__Pyx_PyDict_NextRef__VERSION____annotate____class____class_getitem____dict____doc____func____getstate____import____main____metaclass____module____mro_entries____name____new____prepare____pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable____qualname____reduce____reduce_cython____reduce_ex____set_name____setstate____setstate_cython____test____version___is_coroutine_try_compressabcallocateallocate_bufferarr_memviewdarr_memviewfarrayasyncio.coroutinesbasebufbuffer_sizebufviewdbufviewfbytes_outccline_in_tracebackcompresscompression_bufcopycountctdatadecompressdtypedtype_is_objectencodeencodedencodedptrenumerateerrorflagsfloat32float64formatfortranfptypefpz_ptrfpzipfrombufferheader_bytesiidindexitemsitemsizememviewmodenam""enbytesndimnewaxisnfnpnumpynxnynzobjorderoutbytespackpopprecisionread_bytesregisterreshapesetdefaultshapesizestartstepstopstructsuccesssystypecodeunpackupdateuppervalidate_ordervaluesxO\200\001\330\002\005\200T\210\027\220\010\230\002\230*\240B\240a\330\004\n\210*\220A\320\025<\270G\3001\300D\310\001\340\002\n\210.\230\001\230\021\340\002\010\210\003\2101\210D\220\010\230\002\230!\330\004\007\200v\210S\220\001\330\006\r\210T\220\021\220\"\220J\230a\340\006\r\210T\220\021\220%\220r\230\021\340\002\005\200T\210\024\210V\2201\320\024$\240D\250\004\250D\260\006\260a\260q\330\004\013\2102\210U\220!\2206\230\026\230q\340\002\021\220\021\340\002\025\220X\230T\240\027\250\003\2502\250^\2701\360\016\000\003\032\230\025\230g\240S\250\n\260!\330\002%\240X\250Q\330\004\r\210\\\230\022\230=\250\002\250)\2602\260S\270\003\2701\360\010\000\003\006\200W\210C\210q\330\004\016\320\016#\2401\240O\2605\270\014\300L\320PR\320RS\340\004\016\320\016#\2401\240O\2605\270\r\300\\\320QS\320ST\340\002\005\200T\210\027\220\003\2202\220Q\330\004\013\2101\210B\210h\220a\340\004\013\2101\210B\210h\220a\340\002\t\210\021\210\"\210H\220A\340\002\n\210$\210a\210t\2201\340\002\005\200V\2103\210a\330\004\t\210\030\220\021\360\014\000\003\n\210\021\210\"\210F\220%\220q\230\001\330\002\t\210\021\210\"\210F\220%\220q\230\001\330\002\t\210\021\210\"\210F\220%\220q\230\001\330\002\t\210\021\210\"\210F\220%\220q\230\001\340\002\005\320\005\027\220q\230\t\240\023\240A\330\004\025\220Q\220a\330\004\010\210\001\330\004\n\210/\230\021\320\0324\260B\3206G\300q\310\001\360\022\000\003\006\200T\210\026\210s\220!\330\004\025\220Q\220a\330\004\007\200t\2107\220#\220R\220q\330\006\021\220\021\330\006\022\220)\2301\230H\240B\240a\340\006\021\220\021\330\006\022\220)\2301\230H\240B\240a\330\004\010\210\001\330\004\013\2105\220\001\220\021\340\002\005\200T\210\027\220\003\2202\220Q\330\004\023\2201\330\004\017\210{\230!\2309\240G\2501\250L\270\001\270\022\2702\270R\270q\330\004\017\210q\330\004\020\220\t\230\021\230(""\240\"\240J\250b\260\001\340\004\023\2201\330\004\017\210{\230!\2309\240G\2501\250L\270\001\270\022\2702\270R\270q\330\004\017\210q\330\004\020\220\t\230\021\230(\240\"\240J\250b\260\001\340\002\006\200a\330\002\023\2201\220A\340\002\005\200Y\210c\220\021\330\004\n\210/\230\021\320\0323\2602\3205F\300a\300q\340\002\t\210\025\210a\210q\200\001\330\002\n\210%\210v\220Q\330\002\005\200V\2108\2205\230\001\330\004\n\210*\220A\320\025M\310W\320TU\320UV\330\002\t\210\021\200\001\330\002)\250\026\250q\260\003\2601\260K\270q\340\002\016\210f\220A\320\025%\240Y\250a\320\000\023\220=\240\001\360\032\000\003\022\220\021\330\002\031\230\021\360\n\000\003\021\220\004\220A\330\002\006\200e\2105\220\001\220\021\330\004\005\330\006\r\210]\230!\2306\240\035\250j\270\013\3006\310\021\330\013\014\360\006\000\007\n\210\034\220S\320\0301\260\024\260R\260s\270-\300r\310\021\330\010\026\220c\230\021\320\032/\250r\260\021\330\010\t\340\010\t\320\000\036\230a\360\026\000\003\013\210.\230\001\230\021\360\006\000\003$\320#3\2601\330\002\026\320\026,\250A\250W\260A\340\002\005\320\005\026\220a\220y\240\003\2401\330\004\n\210.\230\001\320\0312\260\"\3204E\300Q\300a\340\002\025\220X\230W\240A\240R\240v\250S\260\007\260q\330\002\006\200d\210$\210e\2207\230!\2302\230U\240\047\250\021\250\"\250E\260\027\270\001\270\022\2705\300\007\300q\310\002\310!\340\002\031\230\030\240\021\240(\250#\250R\250s\260\"\260C\260r\270\021\340\002\033\2301\330\002\005\200W\210C\210q\330\004\021\220\032\2301\230I\240S\250\005\250Q\340\004\021\220\032\2301\230I\240S\250\005\250Q\340\002\005\200[\220\003\2201\330\004\n\210.\230\001\320\0314\260B\3206G\300q\310\001\340\002\022\220!\2201\340\002\n\210\"\210L\230\007\230s\240*\250B\250a\340\002\005\200V\2103\210a\330\004\013\2102\210[\230\001\230\025\230f\240F\250(\260#\260T\270\024\270T\300\025\300f\310A\330\007\r\210S\220\001\330\004\013\2102\210[\230\001\230\025\230f\240F\250(\260#\260T\270\024\270T\300\025\300f\310A\340\004\n\210*\220A\320\0252\260!\2601";
     PyObject *data = NULL;
     #define __Pyx_DecompressString_UNUSED
     #define __Pyx_DecompressString_LZSS_UNUSED
@@ -28509,7 +28559,7 @@ typedef struct {
     unsigned int argcount : 3;
     unsigned int num_posonly_args : 1;
     unsigned int num_kwonly_args : 1;
-    unsigned int nlocals : 4;
+    unsigned int nlocals : 5;
     unsigned int flags : 10;
     unsigned int first_line : 8;
 } __Pyx_PyCode_New_function_description;
@@ -28546,12 +28596,12 @@ static int __Pyx_CreateCodeObjects(__pyx_mstatetype *__pyx_mstate) {
     __pyx_mstate_global->__pyx_codeobj_tab[2] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_fpzip_pyx, __pyx_mstate->__pyx_n_u_compress, __pyx_mstate->__pyx_kp_b_iso88591_A_e5_6_j_6_S_1_Rs_r_c_r, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[2])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {4, 0, 0, 15, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 110};
-    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_data, __pyx_mstate->__pyx_n_u_buffer_size, __pyx_mstate->__pyx_n_u_precision, __pyx_mstate->__pyx_n_u_order, __pyx_mstate->__pyx_n_u_header_bytes, __pyx_mstate->__pyx_n_u_fptype, __pyx_mstate->__pyx_n_u_compression_buf, __pyx_mstate->__pyx_n_u_fpz_ptr, __pyx_mstate->__pyx_n_u_shape, __pyx_mstate->__pyx_n_u_arr_memviewf, __pyx_mstate->__pyx_n_u_arr_memviewd, __pyx_mstate->__pyx_n_u_outbytes, __pyx_mstate->__pyx_n_u_bufviewf, __pyx_mstate->__pyx_n_u_bufviewd, __pyx_mstate->__pyx_n_u_bytes_out};
+    const __Pyx_PyCode_New_function_description descr = {4, 0, 0, 16, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 110};
+    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_data, __pyx_mstate->__pyx_n_u_buffer_size, __pyx_mstate->__pyx_n_u_precision, __pyx_mstate->__pyx_n_u_order, __pyx_mstate->__pyx_n_u_header_bytes, __pyx_mstate->__pyx_n_u_fptype, __pyx_mstate->__pyx_n_u_itemsize, __pyx_mstate->__pyx_n_u_compression_buf, __pyx_mstate->__pyx_n_u_fpz_ptr, __pyx_mstate->__pyx_n_u_shape, __pyx_mstate->__pyx_n_u_arr_memviewf, __pyx_mstate->__pyx_n_u_arr_memviewd, __pyx_mstate->__pyx_n_u_outbytes, __pyx_mstate->__pyx_n_u_bufviewf, __pyx_mstate->__pyx_n_u_bufviewd, __pyx_mstate->__pyx_n_u_bytes_out};
     __pyx_mstate_global->__pyx_codeobj_tab[3] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_fpzip_pyx, __pyx_mstate->__pyx_n_u_try_compress, __pyx_mstate->__pyx_kp_b_iso88591_T_Ba_A_G1D_1D_vS_T_Ja_T_r_T_V1, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[3])) goto bad;
   }
   {
-    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 12, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 201};
+    const __Pyx_PyCode_New_function_description descr = {2, 0, 0, 12, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 208};
     PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_encoded, __pyx_mstate->__pyx_n_u_order, __pyx_mstate->__pyx_n_u_encodedptr, __pyx_mstate->__pyx_n_u_fpz_ptr, __pyx_mstate->__pyx_n_u_fptype, __pyx_mstate->__pyx_n_u_nx, __pyx_mstate->__pyx_n_u_ny, __pyx_mstate->__pyx_n_u_nz, __pyx_mstate->__pyx_n_u_nf, __pyx_mstate->__pyx_n_u_buf, __pyx_mstate->__pyx_n_u_read_bytes, __pyx_mstate->__pyx_n_u_dtype};
     __pyx_mstate_global->__pyx_codeobj_tab[4] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_fpzip_pyx, __pyx_mstate->__pyx_n_u_decompress, __pyx_mstate->__pyx_kp_b_iso88591_a_31_AWA_ay_1_2_4EQa_XWARvS_q_d, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[4])) goto bad;
   }
