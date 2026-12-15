@@ -188,3 +188,9 @@ def test_empty_array_round_trips(dtype, itemsize, shape):
   y = fpzip.compress(x)
   assert len(y) == 24 * itemsize
   assert fpzip.decompress(y).size == 0
+
+def test_version_is_this_forks_package_version():
+  # Upstream's version number would say nothing about this fork
+  from importlib.metadata import version
+  assert fpzip.__version__ == version('rms-fpzip')
+  assert fpzip.__VERSION__ == fpzip.__version__

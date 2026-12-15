@@ -9,8 +9,13 @@ import sys
 
 import numpy as np
 
-__VERSION__ = '1.2.5'
-__version__ = __VERSION__
+# The version of this fork, rms-fpzip, as packaged; not upstream's version
+try:
+  from importlib.metadata import version as _package_version
+  __version__ = _package_version('rms-fpzip')
+except Exception:  # Not installed as a package, e.g. built in place
+  __version__ = 'unknown'
+__VERSION__ = __version__
 
 FPZ_ERROR_STRINGS = [
   "success",
