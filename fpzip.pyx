@@ -6,7 +6,6 @@ from cpython cimport array
 import array
 import sys
 
-cimport numpy as numpy
 
 import numpy as np
 
