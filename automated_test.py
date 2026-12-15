@@ -178,3 +178,13 @@ def test_compressed_size_larger_than_input():
   assert len(y) > x.nbytes + 24
   assert np.array_equal(fpzip.decompress(y).flatten().view(np.int32), x.view(np.int32))
 
+
+@pytest.mark.parametrize("dtype,itemsize", [(np.float32, 4), (np.float64, 8)])
+@pytest.mark.parametrize("shape", [(0,), (3, 0), (0, 2, 2)])
+def test_empty_array_round_trips(dtype, itemsize, shape):
+  # An empty array compresses to its header, padded with zeros to 24 elements as
+  # fpzip has always written it: the decoder isn't told how long its input is
+  x = np.zeros(shape, dtype=dtype)
+  y = fpzip.compress(x)
+  assert len(y) == 24 * itemsize
+  assert fpzip.decompress(y).size == 0
