@@ -126,3 +126,71 @@ def test_basic_conformation():
   assert np.all(
     fpzip.decompress(six_fpz) == fpzip.decompress(compressed)[0,:,:,:]
   )
+
+def test_oversize_compression():
+  # This array compresses to a larger size than the input array
+  # This test ensures that compressing this array does not lead to buffer
+  # overflows
+  arr = np.array([1e-12, 0, 1e-12])
+  compressed = fpzip.compress(arr)
+  assert np.all(
+    fpzip.decompress(compressed).flatten() == arr
+  )
+
+@pytest.mark.parametrize("dtype", [np.float32, np.float64])
+def test_buffer_overflow(dtype):
+  # This data compresses to be larger than the input
+  x = np.array([
+    0.1376666,  0.1400608,  0.1328782,  0.1352724,  0.1340753,  0.130484,
+    0.1340753,  0.1352724,  0.1400608,  0.12808979, 0.12689269, 0.12210429,
+    0.12928689, 0.1448492,  0.1412579,  0.12449849, 0.1316811,  0.1316811,
+    0.130484,   0.1388637,  0.130484,   0.1388637,  0.130484,   0.1448492,
+    0.12808979, 0.12689269, 0.1400608,  0.12569559, 0.11611878, 0.1328782,
+    0.12928689, 0.1340753,  0.12090719, 0.12569559, 0.12210429, 0.12569559,
+    0.12330139, 0.11611878, 0.1340753,  0.12330139, 0.1352724,  0.130484,
+    0.1376666,  0.12449849, 0.12449849, 0.12569559, 0.12090719, 0.12569559,
+    0.12330139, 0.12689269, 0.12689269
+  ], dtype=dtype)
+
+  x[1:] = np.diff(x)  # transform to array of deltas based off first item (I think, I'm crap with numpy)
+  y = fpzip.compress(x)
+  assert np.array_equal(fpzip.decompress(y).flatten(), x)
+
+@pytest.mark.parametrize("dtype,inttype", [(np.float32, np.int32), (np.float64, np.int64)])
+@pytest.mark.parametrize("size", [1, 2, 3, 10, 99, 1000])
+def test_incompressible_data_round_trips(dtype, inttype, size):
+  # Random bit patterns don't compress, and short arrays of them come out larger
+  # than the input plus its header, which takes the retry with a larger buffer
+  rng = np.random.default_rng(size)
+  bits = rng.integers(0, np.iinfo(inttype).max, size=size, dtype=inttype)
+  x = bits.view(dtype)
+  x = x[np.isfinite(x)]
+  y = fpzip.compress(x)
+  z = fpzip.decompress(y).flatten()
+  assert np.array_equal(z.view(inttype), x.view(inttype))
+
+def test_compressed_size_larger_than_input():
+  # Ten random float32 values compress to more than their 40 bytes plus the
+  # 24-byte header, so the first attempt overflows and the retry must succeed
+  x = np.random.default_rng(10).integers(0, 2**31, size=10, dtype=np.int32).view(np.float32)
+  x = x[np.isfinite(x)]
+  y = fpzip.compress(x)
+  assert len(y) > x.nbytes + 24
+  assert np.array_equal(fpzip.decompress(y).flatten().view(np.int32), x.view(np.int32))
+
+
+@pytest.mark.parametrize("dtype,itemsize", [(np.float32, 4), (np.float64, 8)])
+@pytest.mark.parametrize("shape", [(0,), (3, 0), (0, 2, 2)])
+def test_empty_array_round_trips(dtype, itemsize, shape):
+  # An empty array compresses to its header, padded with zeros to 24 elements as
+  # fpzip has always written it: the decoder isn't told how long its input is
+  x = np.zeros(shape, dtype=dtype)
+  y = fpzip.compress(x)
+  assert len(y) == 24 * itemsize
+  assert fpzip.decompress(y).size == 0
+
+def test_version_is_this_forks_package_version():
+  # Upstream's version number would say nothing about this fork
+  from importlib.metadata import version
+  assert fpzip.__version__ == version('rms-fpzip')
+  assert fpzip.__VERSION__ == fpzip.__version__

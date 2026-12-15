@@ -1,3 +1,4 @@
+# cython: language_level=3
 from libc.stdio cimport FILE, fopen, fwrite, fclose
 from libc.stdlib cimport calloc, free
 from libc.stdint cimport uint8_t
@@ -5,12 +6,16 @@ from cpython cimport array
 import array
 import sys
 
-cimport numpy as numpy
 
 import numpy as np
 
-__VERSION__ = '1.2.2'
-__version__ = __VERSION__
+# The version of this fork, rms-fpzip, as packaged; not upstream's version
+try:
+  from importlib.metadata import version as _package_version
+  __version__ = _package_version('rms-fpzip')
+except Exception:  # Not installed as a package, e.g. built in place
+  __version__ = 'unknown'
+__VERSION__ = __version__
 
 FPZ_ERROR_STRINGS = [
   "success",
@@ -87,6 +92,29 @@ def compress(data, precision=0, order='C'):
   order is 'C' or 'F' (row major vs column major memory layout) and
   should correspond to the underlying orientation of the input array.
   """
+  MAX_ATTEMPTS = 5
+  BUFFER_GROWTH_FACTOR = 1.5
+  # Occasionally the fpzip compression algorithm produces larger 'compressed'
+  # representation than the size of the input data array (particularly for very
+  # short input arrays) so we gradually grow the compression buffer if a buffer
+  # size of `data.nbytes` is insufficient.
+  buffer_size = data.nbytes
+  for i in range(MAX_ATTEMPTS):
+    try:
+      return _try_compress(data, buffer_size, precision=precision, order=order)
+    except FpzipWriteError as err:
+      # Only increase the buffer size if the exception was caused by buffer
+      # overflow and we aren't on our final iteration. The cause is the one
+      # recorded when the write failed, not the global fpzip_errno now, which
+      # another compression could have changed since.
+      if (getattr(err, 'fpzip_errno', None) == fpzipErrorBufferOverflow
+          and i < (MAX_ATTEMPTS - 1)):
+        buffer_size = int(BUFFER_GROWTH_FACTOR * buffer_size)
+        continue
+      else:
+        raise
+
+def _try_compress(data, buffer_size, precision, order):
   if data.dtype not in (np.float32, np.float64):
     raise ValueError("Data type {} must be a floating type.".format(data.dtype))
 
@@ -101,16 +129,27 @@ def compress(data, precision=0, order='C'):
   if not data.flags['C_CONTIGUOUS'] and not data.flags['F_CONTIGUOUS']:
     data = np.copy(data, order=order)
 
-  header_bytes = 28 # read.cpp:fpzip_read_header + 4 for some reason
+  header_bytes = 24 # read.cpp:fpzip_read_header
 
   cdef char fptype = b'f' if data.dtype == np.float32 else b'd'
-  cdef array.array compression_buf = allocate(fptype, data.size + header_bytes)
+
+  # Some compressed data can be bigger than the original data, so the buffer is
+  # sized from buffer_size, which grows on each retry, rather than from the data.
+  # fpzip is told the buffer holds buffer_size + header_bytes bytes, so it must
+  # really be at least that big: the buffer is an array of floats or doubles, so
+  # round the byte count up to whole elements. It is never smaller than
+  # header_bytes elements either, which an empty array's output is padded to.
+  cdef size_t itemsize = 4 if fptype == b'f' else 8
+  cdef array.array compression_buf = allocate(
+    fptype,
+    max((buffer_size + header_bytes + itemsize - 1) // itemsize, header_bytes)
+  )
 
   cdef FPZ* fpz_ptr
   if fptype == b'f':
-    fpz_ptr = fpzip_write_to_buffer(compression_buf.data.as_floats, data.nbytes + header_bytes)
+    fpz_ptr = fpzip_write_to_buffer(compression_buf.data.as_floats, buffer_size + header_bytes)
   else:
-    fpz_ptr = fpzip_write_to_buffer(compression_buf.data.as_doubles, data.nbytes + header_bytes)
+    fpz_ptr = fpzip_write_to_buffer(compression_buf.data.as_doubles, buffer_size + header_bytes)
 
   if data.dtype == np.float32:
     fpz_ptr[0].type = 0 # float
@@ -141,39 +180,32 @@ def compress(data, precision=0, order='C'):
   cdef float[:,:,:,:] arr_memviewf
   cdef double[:,:,:,:] arr_memviewd
   cdef size_t outbytes
-
-  cdef float[:] bufviewf
-  cdef double[:] bufviewd
+  cdef fpzipError write_errno
 
   if data.size == 0:
     fpzip_write_close(fpz_ptr)
-    if data.dtype == np.float32:
-      bufviewf = compression_buf
-      bytes_out = bytearray(bufviewf[:header_bytes])
-    else:
-      bufviewd = compression_buf
-      bytes_out = bytearray(bufviewd[:header_bytes])
-    del compression_buf
-    return bytes(bytes_out)
+    # The header, padded with zeros to header_bytes elements as fpzip has always
+    # written it; the decoder is not told how long its input is, so it gets the
+    # padding it has always had to read into
+    return compression_buf.data.as_chars[:header_bytes * itemsize]
 
   if data.dtype == np.float32:
     arr_memviewf = data
     outbytes = fpzip_write(fpz_ptr, <void*>&arr_memviewf[0,0,0,0])
-    bufviewf = compression_buf
-    bytes_out = bytearray(bufviewf[:outbytes])[:outbytes]
   else:
     arr_memviewd = data
     outbytes = fpzip_write(fpz_ptr, <void*>&arr_memviewd[0,0,0,0])
-    bufviewd = compression_buf
-    bytes_out = bytearray(bufviewd[:outbytes])[:outbytes]
-
-  del compression_buf
+  # Record why the write failed before any Python code can run and change it
+  write_errno = fpzip_errno
   fpzip_write_close(fpz_ptr)
 
   if outbytes == 0:
-    raise FpzipWriteError("Compression failed. %s" % FPZ_ERROR_STRINGS[fpzip_errno])
+    err = FpzipWriteError("Compression failed. %s" % FPZ_ERROR_STRINGS[write_errno])
+    err.fpzip_errno = write_errno
+    raise err
 
-  return bytes(bytes_out)
+  # Copy exactly the bytes written, once
+  return compression_buf.data.as_chars[:outbytes]
 
 def decompress(bytes encoded, order='C'):
   """
